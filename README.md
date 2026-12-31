@@ -15,7 +15,8 @@ can check them instead of relying on a hidden process or a polished pitch.
 
 A skeptical, read-only preflight for GitHub launches and a portable Agent Skill.
 It checks 13 deterministic launch-surface signals, prints Markdown or JSON, and
-never executes the repository being reviewed.
+never executes the repository being reviewed. It is also a composite GitHub
+Action that publishes its report to the workflow job summary.
 
 ```sh
 git clone https://github.com/forrestsweet/shipskeptic.git
@@ -23,10 +24,10 @@ cd shipskeptic
 python3 scripts/preflight.py . --min-score 100
 ```
 
-- Current release: [`v0.1.1`](https://github.com/forrestsweet/shipskeptic/releases/tag/v0.1.1)
+- Current release: [`v0.2.0`](https://github.com/forrestsweet/shipskeptic/releases/tag/v0.2.0)
 - License: MIT
-- Evidence: 14 unit tests and five passing GitHub Actions jobs across Python
-  3.9-3.13.
+- Evidence: 17 unit tests, five Python CI jobs across 3.9-3.13, and a passing
+  action-smoke job that exercises the published composite action.
 
 ## Other public work
 
