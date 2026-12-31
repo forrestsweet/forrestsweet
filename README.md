@@ -82,12 +82,13 @@ cd shipskeptic
 python3 scripts/preflight.py . --min-score 100
 ```
 
-- Current release: [`v0.4.7`](https://github.com/forrestsweet/shipskeptic/releases/tag/v0.4.7)
+- Current release: [`v0.4.8`](https://github.com/forrestsweet/shipskeptic/releases/tag/v0.4.8)
 - License: MIT
-- Evidence: 60 Python tests, 47 Node browser tests, five Python CI jobs across
+- Evidence: 74 Python tests, 56 Node browser tests, five Python CI jobs across
   3.9-3.13, a passing action-smoke job, a successful GitHub Pages deploy, a
   real Chrome desktop/mobile check, fixture parity for the bundled example,
-  and license-text checks covering 13 common OSI-approved families.
+  license-text checks covering 13 common OSI-approved families, and hardened
+  credential redaction, symlink, bounded-read, and malformed-input checks.
 
 ## Other public work
 
