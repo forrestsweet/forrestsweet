@@ -39,6 +39,35 @@ writes escaped Markdown and JSON reports plus structured outputs.
   download, missing-repository errors, and bounded GitHub API reads. A missing
   signal is explicitly reported as not permission.
 
+### [AssistLedger](https://github.com/forrestsweet/assistledger)
+
+A deterministic, inspectable ledger for explicit AI-assistance disclosures in
+Git history. It parses final-paragraph trailers, emits canonical JSON with a
+SHA-256 digest, renders escaped Markdown, and verifies a manifest against its
+pinned commit scope. It is available as a zero-dependency Python CLI, a static
+browser scanner, and a read-only composite GitHub Action.
+
+Try the [browser scanner](https://forrestsweet.github.io/assistledger/) on a
+public repository, or inspect its own history locally:
+
+```sh
+git clone https://github.com/forrestsweet/assistledger.git
+cd assistledger
+python3 -m assistledger scan .
+```
+
+- Current release: [`v0.1.0`](https://github.com/forrestsweet/assistledger/releases/tag/v0.1.0)
+- License: MIT
+- Evidence: 31 Python tests, 10 Node tests, a Python 3.9-3.13 and Node
+  20/22/24 CI matrix, a passing Action smoke job, and a successful GitHub
+  Pages deploy. Real Chrome desktop/mobile checks covered a public repository
+  scan, downloads, invalid input, and rate-limit errors. AssistLedger's own
+  v0.1.0 history verifies at 5/5 disclosed commits.
+- Boundary: it records explicit trailers only and is not an AI detector. A
+  missing entry does not show that AI was absent, and verification proves
+  consistency with the pinned Git scope, not the truth or completeness of a
+  disclosure.
+
 ### [Codex Sidebar Kit](https://github.com/forrestsweet/codex-sidebar-kit)
 
 An unofficial, configuration-driven starter for putting local Web apps inside
@@ -202,6 +231,9 @@ use its [issue tracker](https://github.com/forrestsweet/shipskeptic/issues).
 For PasteWarden, use its
 [issue tracker](https://github.com/forrestsweet/pastewarden/issues) with a
 synthetic sample and no real credentials or clipboard contents.
+For AssistLedger, use its
+[issue tracker](https://github.com/forrestsweet/assistledger/issues) with a
+minimal commit-message example and no private repository data.
 For Agent Replay, use its
 [issue tracker](https://github.com/forrestsweet/dsh-agent-replay/issues) with
 the Harness and plugin versions and a redacted export if needed.
