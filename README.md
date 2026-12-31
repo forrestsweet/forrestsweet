@@ -140,16 +140,15 @@ cd shipskeptic
 python3 scripts/preflight.py . --min-score 100
 ```
 
-- Current release: [`v0.4.12`](https://github.com/forrestsweet/shipskeptic/releases/tag/v0.4.12)
+- Current release: [`v0.4.17`](https://github.com/forrestsweet/shipskeptic/releases/tag/v0.4.17)
 - License: MIT
-- Evidence: 106 Python tests, 72 Node tests, five Python CI jobs across
-  3.9-3.13, a passing action-smoke job, a successful GitHub Pages deploy, a
-  real Chrome desktop/mobile check, fixture parity for the bundled example,
-  license-text checks covering 13 common OSI-approved families, and hardened
+- Evidence: 150 Python tests with one Windows-only native test skipped on
+  POSIX, 91 Node tests, an eight-job Python and Node CI matrix including
+  Windows Python 3.13, a successful GitHub Pages deploy, a real Chrome
+  desktop/mobile check, fixture parity for the bundled example, and hardened
   credential redaction, anchored-read, malformed-input, and ambiguous-shell
-  checks. Missing root metadata reports how many nested manifests were
-  ignored without reading their contents. Unsupported platforms fail closed
-  with exit status 2 and emit no score.
+  checks. Unsupported platforms fail closed with exit status 2 and emit no
+  score; Action summary and output paths are validated before scanning.
 
 ### [PasteWarden](https://github.com/forrestsweet/pastewarden)
 
@@ -193,13 +192,17 @@ Install from GitHub:
 dsh plugin --profile web add github:forrestsweet/dsh-agent-replay
 ```
 
-- Current release: [`v0.2.0`](https://github.com/forrestsweet/dsh-agent-replay/releases/tag/v0.2.0)
-- Compatibility: DeepSeek Harness `0.3.0-rc.2`; the interface remains pre-1.0
-  and may change
+- Current release: [`v0.3.0`](https://github.com/forrestsweet/dsh-agent-replay/releases/tag/v0.3.0)
+- Compatibility: DeepSeek Harness `0.4.0-rc.2` and Cordis `~4.3.0`; Node.js
+  `^24.22.3 || >=26.13.1`. Harness remains pre-1.0, so its client slots and
+  snapshot contracts may change.
 - License: MIT
-- Evidence: strict typecheck, build, 3/3 privacy tests, an npm pack dry-run with
-  14 files, and a successful GitHub Actions `verify` job. The npm registry
-  publication remains pending.
+- Evidence: `pnpm check` passed strict typecheck, build, and all privacy tests;
+  frozen-lockfile install, an npm pack dry-run with 14 files, source-tag
+  installation into a real Harness 0.4 web profile, and a headless Chrome boot
+  with the plugin style loaded and no runtime errors. The browser check did
+  not exercise replay-tab clicks with an active session. The npm registry
+  package remains unpublished; use the source tag or GitHub install.
 - Boundary: automatic redaction is a safety net, not a guarantee; review an
   exported replay before publishing it.
 
