@@ -144,12 +144,34 @@ or inspect the release notes and checksums for native Linux and macOS builds.
   leaves a race between inspection and the user's paste. A physical Linux
   desktop session has not yet been exercised in release evidence.
 
+### [Agent Replay](https://github.com/forrestsweet/dsh-agent-replay)
+
+A DeepSeek Harness plugin that turns real agent sessions into a searchable
+timeline and exports a standalone, interactive HTML replay. Exported files
+exclude hidden reasoning and system/context events, and redact common local
+paths and credential shapes. The plugin runs in the Harness web client without
+uploading session content or requiring another model key.
+
+Install from GitHub:
+
+```sh
+dsh plugin --profile web add github:forrestsweet/dsh-agent-replay
+```
+
+- Current release: [`v0.2.0`](https://github.com/forrestsweet/dsh-agent-replay/releases/tag/v0.2.0)
+- Compatibility: DeepSeek Harness `0.3.0-rc.2`; the interface remains pre-1.0
+  and may change
+- License: MIT
+- Evidence: strict typecheck, build, 3/3 privacy tests, an npm pack dry-run with
+  14 files, and a successful GitHub Actions `verify` job. The npm registry
+  publication remains pending.
+- Boundary: automatic redaction is a safety net, not a guarantee; review an
+  exported replay before publishing it.
+
 ## Other public work
 
 - [`schema-atlas`](https://github.com/forrestsweet/schema-atlas) - Local-first
   MySQL schema visualization and analysis.
-- [`dsh-agent-replay`](https://github.com/forrestsweet/dsh-agent-replay) -
-  Sanitized, standalone replay pages for DeepSeek Harness agent sessions.
 - [`pi-desktop`](https://github.com/forrestsweet/pi-desktop) - A desktop client
   for the Pi coding agent.
 
@@ -176,6 +198,9 @@ use its [issue tracker](https://github.com/forrestsweet/shipskeptic/issues).
 For PasteWarden, use its
 [issue tracker](https://github.com/forrestsweet/pastewarden/issues) with a
 synthetic sample and no real credentials or clipboard contents.
+For Agent Replay, use its
+[issue tracker](https://github.com/forrestsweet/dsh-agent-replay/issues) with
+the Harness and plugin versions and a redacted export if needed.
 For Codex Sidebar Kit compatibility reports, use its
 [issue tracker](https://github.com/forrestsweet/codex-sidebar-kit/issues).
 For a private security report, use the relevant repository's security
