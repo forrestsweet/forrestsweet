@@ -14,11 +14,12 @@ hidden process or a polished pitch.
 
 ### [PolicyFit](https://github.com/forrestsweet/policyfit)
 
-A zero-dependency CLI, static browser app, and portable Agent Skill that reads
-a repository's own AI contribution rules before a pull request is opened. It
-quotes the matching text with file paths and line numbers, separates disclosure
-requirements from prohibitions and restrictions, and makes every result
-inspectable without uploading repository text or embedding a token.
+A zero-dependency CLI, read-only GitHub Action, static browser app, and
+portable Agent Skill that reads a repository's own AI contribution rules before
+a pull request is opened. It quotes the matching text with file paths and line
+numbers, separates disclosure requirements from prohibitions and restrictions,
+and makes every result inspectable without uploading repository text or
+embedding a token.
 
 Try the [browser report](https://forrestsweet.github.io/policyfit/?repo=Homebrew%2Fbrew)
 or inspect a public repository from the command line:
@@ -27,12 +28,16 @@ or inspect a public repository from the command line:
 npx --yes github:forrestsweet/policyfit Homebrew/brew
 ```
 
-- Current release: [`v0.1.0`](https://github.com/forrestsweet/policyfit/releases/tag/v0.1.0)
+Or run it read-only in a workflow with `forrestsweet/policyfit@v0.2.0`, which
+writes escaped Markdown and JSON reports plus structured outputs.
+
+- Current release: [`v0.2.0`](https://github.com/forrestsweet/policyfit/releases/tag/v0.2.0)
 - License: MIT
-- Evidence: 32 Node tests, a passing Node.js 20/22/24 CI matrix, a successful
-  GitHub Pages deploy, and real Chrome desktop/mobile checks covering report
-  rendering, filtering, JSON download, missing-repository errors, and bounded
-  GitHub API reads. A missing signal is explicitly reported as not permission.
+- Evidence: 37 Node tests, a passing Node.js 20/22/24 CI matrix, a successful
+  local-and-remote Action smoke job, a successful GitHub Pages deploy, and real
+  Chrome desktop/mobile checks covering report rendering, filtering, JSON
+  download, missing-repository errors, and bounded GitHub API reads. A missing
+  signal is explicitly reported as not permission.
 
 ### [Codex Sidebar Kit](https://github.com/forrestsweet/codex-sidebar-kit)
 
