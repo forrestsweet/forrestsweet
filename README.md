@@ -131,18 +131,22 @@ content security policy and `connect-src 'none'`.
 Try the [static browser scanner](https://forrestsweet.github.io/pastewarden/),
 or inspect the release notes and checksums for native Linux and macOS builds.
 
-- Current release: [`v0.1.0`](https://github.com/forrestsweet/pastewarden/releases/tag/v0.1.0)
+- Current release: [`v0.2.0`](https://github.com/forrestsweet/pastewarden/releases/tag/v0.2.0)
 - License: MIT
-- Evidence: 10 Blood unit tests, passing `blood check` and zero `blood lint`
-  findings, an eight-group native `selftest`, clipboard integration smoke tests
+- Evidence: 11 Blood unit tests, passing `blood check` and zero `blood lint`
+  findings, a ten-group native `selftest`, clipboard integration smoke tests
   on macOS and in Linux CI with a fake Wayland clipboard, successful Verify,
   Pages, and Release Actions, and real Chrome desktop/mobile checks. The
-  release includes a Linux x86_64 archive built in Actions and a macOS arm64
-  archive built locally from the same tagged source and pinned compiler, each
-  with an adjacent SHA-256 file.
+  v0.2.0 release carries the last observed Bitcoin, Ethereum, and Tron address
+  separately across unrelated clipboard copies in the watcher process. It
+  includes a Linux x86_64 archive built in Actions and a macOS arm64 archive
+  built locally from the same tagged source and pinned compiler, each with an
+  adjacent SHA-256 file.
 - Boundary: deterministic pattern matching cannot prove safety, and polling
-  leaves a race between inspection and the user's paste. A physical Linux
-  desktop session has not yet been exercised in release evidence.
+  leaves a race between inspection and the user's paste. Per-chain address
+  memory lasts only for the watcher process lifetime and is not persisted. A
+  physical Linux desktop session has not yet been exercised in release
+  evidence.
 
 ### [Agent Replay](https://github.com/forrestsweet/dsh-agent-replay)
 
