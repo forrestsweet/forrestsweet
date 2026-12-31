@@ -14,10 +14,10 @@ can check them instead of relying on a hidden process or a polished pitch.
 ### [TagSignal](https://github.com/forrestsweet/tagsignal)
 
 A read-only release evidence tool that turns public GitHub facts into a compact
-SVG and JSON snapshot. It resolves the tag to a commit, reports GitHub's commit
-signature verification, summarizes the latest Actions attempt per workflow,
-and records release asset metadata without executing code or downloading
-assets.
+SVG and JSON snapshot. It accepts a tag or resolves the latest public release,
+then reports the resolved commit and tag, GitHub's commit signature
+verification, the latest Actions attempt per workflow, and release asset
+metadata without executing code or downloading assets.
 
 Use the [browser workbench](https://forrestsweet.github.io/tagsignal/), the
 zero-dependency Python CLI, or the composite GitHub Action:
@@ -25,14 +25,16 @@ zero-dependency Python CLI, or the composite GitHub Action:
 ```sh
 git clone https://github.com/forrestsweet/tagsignal.git
 cd tagsignal
-python3 tagsignal.py forrestsweet/shipskeptic v0.3.1
+python3 tagsignal.py forrestsweet/tagsignal --latest
 ```
 
-- Current release: [`v0.1.1`](https://github.com/forrestsweet/tagsignal/releases/tag/v0.1.1)
+- Current release: [`v0.2.0`](https://github.com/forrestsweet/tagsignal/releases/tag/v0.2.0)
 - License: MIT
-- Evidence: 13 Python tests, 5 Node tests, five Python CI jobs across
+- Evidence: 18 Python tests, 6 Node tests, five Python CI jobs across
   3.9-3.13, Node 20, a passing action-smoke job, a successful release-evidence
-  run, and a successful GitHub Pages deploy.
+  run, and a successful GitHub Pages deploy. The browser workbench includes a
+  checked public snapshot of `cli/cli` `v2.108.0` with 22 release assets, all
+  carrying SHA-256 digests, and 15 successful workflows at the resolved commit.
 
 ### [ShipSkeptic](https://github.com/forrestsweet/shipskeptic)
 
