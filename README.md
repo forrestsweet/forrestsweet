@@ -39,7 +39,7 @@ writes escaped Markdown and JSON reports plus structured outputs.
   download, missing-repository errors, and bounded GitHub API reads. A missing
   signal is explicitly reported as not permission.
 
-### [SkillGate](https://github.com/forrestsweet/skillgate)
+### [SkillQuarantine](https://github.com/forrestsweet/skillquarantine)
 
 A zero-runtime-dependency CLI and portable Agent Skill that treats third-party
 Agent Skills like untrusted packages. It resolves a GitHub ref to an immutable
@@ -51,22 +51,26 @@ modified, missing, added, and mode-changed files.
 Inspect the bundled clean example without installing anything:
 
 ```sh
-git clone https://github.com/forrestsweet/skillgate.git
-cd skillgate
-node bin/skillgate.mjs examine forrestsweet/skillgate@v0.1.1 \
+git clone https://github.com/forrestsweet/skillquarantine.git
+cd skillquarantine
+node bin/skillquarantine.mjs examine forrestsweet/skillquarantine@v0.2.0 \
   --path examples/clean-skill
 ```
 
-- Current release: [`v0.1.1`](https://github.com/forrestsweet/skillgate/releases/tag/v0.1.1)
+- Current release: [`v0.2.0`](https://github.com/forrestsweet/skillquarantine/releases/tag/v0.2.0)
 - License: MIT
-- Evidence: 36 Node tests, a passing Node.js 20/22/24 CI matrix, a packed
-  26-file tarball dry run, and a remote smoke run that resolved the annotated
-  `v0.1.1` tag to its exact commit. The repository discloses Codex (OpenAI)
-  assistance in its README, development guide, commits, tag, and release.
+- Evidence: 37 Node tests passing on Node.js 24.22.1, a passing Node.js
+  20/22/24 CI matrix, a 27-file tarball dry run, and a remote smoke run that
+  resolved the annotated `v0.2.0` tag to its exact commit. The repository
+  discloses Codex (OpenAI) assistance in its README, development guide,
+  commits, tag, and release.
 - Boundary: static analysis is evidence for review, not a safety certificate.
-  SkillGate does not sandbox the agent that later reads an approved skill and
-  does not support private GitHub repositories. It currently runs from a
-  checkout and is not published to npm.
+  SkillQuarantine does not sandbox the agent that later reads an approved skill
+  and does not support private GitHub repositories. It currently runs from a
+  checkout and is not published to npm. Version `0.2.0` was renamed from
+  SkillGate before adoption because an unrelated earlier tool and paper used
+  that name; `v0.1.0` and `v0.1.1` remain historical and are not compatible
+  with `0.2.0` manifests or locks.
 
 ### [AssistLedger](https://github.com/forrestsweet/assistledger)
 
@@ -272,9 +276,9 @@ synthetic sample and no real credentials or clipboard contents.
 For AssistLedger, use its
 [issue tracker](https://github.com/forrestsweet/assistledger/issues) with a
 minimal commit-message example and no private repository data.
-For SkillGate, report reproducible bypasses or false positives in its
-[issue tracker](https://github.com/forrestsweet/skillgate/issues) with inert
-payloads and no real credentials.
+For SkillQuarantine, report reproducible bypasses or false positives in its
+[issue tracker](https://github.com/forrestsweet/skillquarantine/issues) with
+inert payloads and no real credentials.
 For Agent Replay, use its
 [issue tracker](https://github.com/forrestsweet/dsh-agent-replay/issues) with
 the Harness and plugin versions and a redacted export if needed.
