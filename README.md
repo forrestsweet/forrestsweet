@@ -12,6 +12,28 @@ hidden process or a polished pitch.
 
 ## Featured projects
 
+### [PolicyFit](https://github.com/forrestsweet/policyfit)
+
+A zero-dependency CLI, static browser app, and portable Agent Skill that reads
+a repository's own AI contribution rules before a pull request is opened. It
+quotes the matching text with file paths and line numbers, separates disclosure
+requirements from prohibitions and restrictions, and makes every result
+inspectable without uploading repository text or embedding a token.
+
+Try the [browser report](https://forrestsweet.github.io/policyfit/?repo=Homebrew%2Fbrew)
+or inspect a public repository from the command line:
+
+```sh
+npx --yes github:forrestsweet/policyfit Homebrew/brew
+```
+
+- Current release: [`v0.1.0`](https://github.com/forrestsweet/policyfit/releases/tag/v0.1.0)
+- License: MIT
+- Evidence: 32 Node tests, a passing Node.js 20/22/24 CI matrix, a successful
+  GitHub Pages deploy, and real Chrome desktop/mobile checks covering report
+  rendering, filtering, JSON download, missing-repository errors, and bounded
+  GitHub API reads. A missing signal is explicitly reported as not permission.
+
 ### [Codex Sidebar Kit](https://github.com/forrestsweet/codex-sidebar-kit)
 
 An unofficial, configuration-driven starter for putting local Web apps inside
@@ -82,9 +104,9 @@ cd shipskeptic
 python3 scripts/preflight.py . --min-score 100
 ```
 
-- Current release: [`v0.4.8`](https://github.com/forrestsweet/shipskeptic/releases/tag/v0.4.8)
+- Current release: [`v0.4.9`](https://github.com/forrestsweet/shipskeptic/releases/tag/v0.4.9)
 - License: MIT
-- Evidence: 74 Python tests, 56 Node browser tests, five Python CI jobs across
+- Evidence: 81 Python tests, 61 Node browser tests, five Python CI jobs across
   3.9-3.13, a passing action-smoke job, a successful GitHub Pages deploy, a
   real Chrome desktop/mobile check, fixture parity for the bundled example,
   license-text checks covering 13 common OSI-approved families, and hardened
@@ -114,7 +136,9 @@ python3 scripts/preflight.py . --min-score 100
 
 ## Feedback
 
-For a reproducible TagSignal issue, open an
+For a reproducible PolicyFit issue, open its
+[issue tracker](https://github.com/forrestsweet/policyfit/issues). For a
+TagSignal issue, open an
 [issue](https://github.com/forrestsweet/tagsignal/issues). For ShipSkeptic,
 use its [issue tracker](https://github.com/forrestsweet/shipskeptic/issues).
 For Codex Sidebar Kit compatibility reports, use its
