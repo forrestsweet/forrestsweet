@@ -104,15 +104,16 @@ cd shipskeptic
 python3 scripts/preflight.py . --min-score 100
 ```
 
-- Current release: [`v0.4.10`](https://github.com/forrestsweet/shipskeptic/releases/tag/v0.4.10)
+- Current release: [`v0.4.12`](https://github.com/forrestsweet/shipskeptic/releases/tag/v0.4.12)
 - License: MIT
-- Evidence: 95 Python tests, 61 Node browser tests, five Python CI jobs across
+- Evidence: 106 Python tests, 72 Node tests, five Python CI jobs across
   3.9-3.13, a passing action-smoke job, a successful GitHub Pages deploy, a
   real Chrome desktop/mobile check, fixture parity for the bundled example,
   license-text checks covering 13 common OSI-approved families, and hardened
   credential redaction, anchored-read, malformed-input, and ambiguous-shell
-  checks. Unsupported platforms fail closed with exit status 2 and emit no
-  score.
+  checks. Missing root metadata reports how many nested manifests were
+  ignored without reading their contents. Unsupported platforms fail closed
+  with exit status 2 and emit no score.
 
 ## Other public work
 
