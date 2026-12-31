@@ -56,13 +56,15 @@ cd assistledger
 python3 -m assistledger scan .
 ```
 
-- Current release: [`v0.1.0`](https://github.com/forrestsweet/assistledger/releases/tag/v0.1.0)
+- Current release: [`v0.2.0`](https://github.com/forrestsweet/assistledger/releases/tag/v0.2.0)
 - License: MIT
-- Evidence: 31 Python tests, 10 Node tests, a Python 3.9-3.13 and Node
-  20/22/24 CI matrix, a passing Action smoke job, and a successful GitHub
-  Pages deploy. Real Chrome desktop/mobile checks covered a public repository
-  scan, downloads, invalid input, and rate-limit errors. AssistLedger's own
-  v0.1.0 history verifies at 5/5 disclosed commits.
+- Evidence: 40 Python tests, 10 Node tests, a Python 3.9-3.13 and Node
+  20/22/24 CI matrix, a passing committed-manifest Action smoke job, and a
+  successful GitHub Pages deploy. `verify --require-head REF` binds a generated
+  manifest to an exact commit, while `verify --committed --ledger-path PATH`
+  accepts follow-up ledger-only commits only when every changed path and
+  disclosure trailer is declared. The composite Action exposes those checks
+  before generating fresh outputs.
 - Boundary: it records explicit trailers only and is not an AI detector. A
   missing entry does not show that AI was absent, and verification proves
   consistency with the pinned Git scope, not the truth or completeness of a
