@@ -10,6 +10,9 @@ Several projects here, including current releases, are built with disclosed
 steps are written so that a visitor can check them instead of relying on a
 hidden process or a polished pitch.
 
+This profile README is updated with disclosed Codex/OpenAI assistance and is
+checked against published release evidence before changes are pushed.
+
 ## Featured projects
 
 ### [PolicyFit](https://github.com/forrestsweet/policyfit)
@@ -173,15 +176,21 @@ cd shipskeptic
 python3 scripts/preflight.py . --min-score 100
 ```
 
-- Current release: [`v0.4.17`](https://github.com/forrestsweet/shipskeptic/releases/tag/v0.4.17)
+- Current release: [`v0.4.19`](https://github.com/forrestsweet/shipskeptic/releases/tag/v0.4.19)
 - License: MIT
-- Evidence: 150 Python tests with one Windows-only native test skipped on
+- Evidence: 172 Python tests with one Windows-only native test skipped on
   POSIX, 91 Node tests, an eight-job Python and Node CI matrix including
   Windows Python 3.13, a successful GitHub Pages deploy, a real Chrome
   desktop/mobile check, fixture parity for the bundled example, and hardened
   credential redaction, anchored-read, malformed-input, and ambiguous-shell
   checks. Unsupported platforms fail closed with exit status 2 and emit no
-  score; Action summary and output paths are validated before scanning.
+  score; Action summary and output paths are validated before scanning. The
+  `v0.4.19` release expands password-like environment and option redaction
+  across `xargs` replacement markers and shell pipelines, `npm --otp`, OpenSSL
+  password arguments, `ssh-keygen -N`, Helm registry-login secrets, and
+  `python -m twine`; makes RST comment scanning linear; rejects import-only
+  Python test files as verification evidence; and fails closed when an
+  oversized README exceeds the safe read limit.
 
 ### [PasteWarden](https://github.com/forrestsweet/pastewarden)
 
