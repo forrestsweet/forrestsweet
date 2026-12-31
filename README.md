@@ -69,8 +69,8 @@ node bin/skillquarantine.mjs examine forrestsweet/skillquarantine@v0.2.0 \
   and does not support private GitHub repositories. It currently runs from a
   checkout and is not published to npm. Version `0.2.0` was renamed from
   SkillGate before adoption because an unrelated earlier tool and paper used
-  that name; `v0.1.0` and `v0.1.1` remain historical and are not compatible
-  with `0.2.0` manifests or locks.
+  that name; the `v0.1.0` tag and `v0.1.1` release remain historical and are
+  not compatible with `0.2.0` manifests or locks.
 
 ### [AssistLedger](https://github.com/forrestsweet/assistledger)
 
