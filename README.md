@@ -9,7 +9,30 @@ Some projects here are built with **transparent AI assistance**. Claims,
 benchmarks, limitations, and verification steps are written so that a visitor
 can check them instead of relying on a hidden process or a polished pitch.
 
-## Featured project
+## Featured projects
+
+### [TagSignal](https://github.com/forrestsweet/tagsignal)
+
+A read-only release evidence tool that turns public GitHub facts into a compact
+SVG and JSON snapshot. It resolves the tag to a commit, reports GitHub's commit
+signature verification, summarizes the latest Actions attempt per workflow,
+and records release asset metadata without executing code or downloading
+assets.
+
+Use the [browser workbench](https://forrestsweet.github.io/tagsignal/), the
+zero-dependency Python CLI, or the composite GitHub Action:
+
+```sh
+git clone https://github.com/forrestsweet/tagsignal.git
+cd tagsignal
+python3 tagsignal.py forrestsweet/shipskeptic v0.3.1
+```
+
+- Current release: [`v0.1.1`](https://github.com/forrestsweet/tagsignal/releases/tag/v0.1.1)
+- License: MIT
+- Evidence: 13 Python tests, 5 Node tests, five Python CI jobs across
+  3.9-3.13, Node 20, a passing action-smoke job, a successful release-evidence
+  run, and a successful GitHub Pages deploy.
 
 ### [ShipSkeptic](https://github.com/forrestsweet/shipskeptic)
 
@@ -58,7 +81,8 @@ python3 scripts/preflight.py . --min-score 100
 
 ## Feedback
 
-For a reproducible ShipSkeptic issue, open an
-[issue](https://github.com/forrestsweet/shipskeptic/issues). For a private
-security report, use the repository's
-[security advisory form](https://github.com/forrestsweet/shipskeptic/security/advisories/new).
+For a reproducible TagSignal issue, open an
+[issue](https://github.com/forrestsweet/tagsignal/issues). For ShipSkeptic,
+use its [issue tracker](https://github.com/forrestsweet/shipskeptic/issues).
+For a private security report, use the relevant repository's security
+advisory form.
