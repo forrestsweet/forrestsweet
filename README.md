@@ -186,6 +186,10 @@ exclude hidden reasoning and system/context events, and redact common local
 paths and credential shapes. The plugin runs in the Harness web client without
 uploading session content or requiring another model key.
 
+Try the [install-free synthetic demo](https://forrestsweet.github.io/dsh-agent-replay/)
+in a browser. It uses fictional events, makes no API request, and carries an
+explicit Codex (OpenAI) assistance disclosure.
+
 Install from GitHub:
 
 ```sh
