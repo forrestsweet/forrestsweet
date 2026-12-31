@@ -5,11 +5,37 @@ The focus is practical software for developers and AI agents: small enough to
 inspect, local-first where possible, and explicit about what has actually been
 verified.
 
-Some projects here are built with **transparent AI assistance**. Claims,
-benchmarks, limitations, and verification steps are written so that a visitor
-can check them instead of relying on a hidden process or a polished pitch.
+Several projects here, including current releases, are built with disclosed
+**Codex (GPT-5) assistance**. Claims, benchmarks, limitations, and verification
+steps are written so that a visitor can check them instead of relying on a
+hidden process or a polished pitch.
 
 ## Featured projects
+
+### [Codex Sidebar Kit](https://github.com/forrestsweet/codex-sidebar-kit)
+
+An unofficial, configuration-driven starter for putting local Web apps inside
+the Codex Desktop sidebar. Each menu declares its own route, icon, and
+capability; embedded apps can prepare a task in the native Codex composer
+while the user stays in control of sending it. The local runtime stays on
+loopback and does not patch `app.asar`.
+
+```sh
+git clone https://github.com/forrestsweet/codex-sidebar-kit.git
+cd codex-sidebar-kit
+npm install
+npm run codex
+```
+
+- Current release: [`v0.1.0` early preview](https://github.com/forrestsweet/codex-sidebar-kit/releases/tag/v0.1.0)
+- Requirements: macOS, Node.js 22+, and Codex Desktop or ChatGPT Desktop
+- License: Apache-2.0
+- Evidence: a passing Node 22 and Node 24 direct-path CI matrix, local
+  `npm run check`, `npm audit`, and a real Chrome sandbox-iframe check covering
+  authenticated API access and task rendering.
+- Compatibility boundary: Ubuntu CI does not launch Codex Desktop, and sidebar
+  injection plus native-composer handoff rely on undocumented internals that
+  may need updates after a Codex release.
 
 ### [TagSignal](https://github.com/forrestsweet/tagsignal)
 
@@ -52,9 +78,9 @@ cd shipskeptic
 python3 scripts/preflight.py . --min-score 100
 ```
 
-- Current release: [`v0.4.0`](https://github.com/forrestsweet/shipskeptic/releases/tag/v0.4.0)
+- Current release: [`v0.4.2`](https://github.com/forrestsweet/shipskeptic/releases/tag/v0.4.2)
 - License: MIT
-- Evidence: 40 Python tests, 31 browser tests, five Python CI jobs across
+- Evidence: 46 Python tests, 32 browser tests, five Python CI jobs across
   3.9-3.13, a passing action-smoke job, a successful GitHub Pages deploy, and
   license-text checks covering 13 common OSI-approved families.
 
@@ -64,8 +90,6 @@ python3 scripts/preflight.py . --min-score 100
   MySQL schema visualization and analysis.
 - [`dsh-agent-replay`](https://github.com/forrestsweet/dsh-agent-replay) -
   Sanitized, standalone replay pages for DeepSeek Harness agent sessions.
-- [`codex-sidebar-kit`](https://github.com/forrestsweet/codex-sidebar-kit) -
-  Building native-feeling sidebar apps for Codex Desktop.
 - [`pi-desktop`](https://github.com/forrestsweet/pi-desktop) - A desktop client
   for the Pi coding agent.
 
@@ -87,5 +111,7 @@ python3 scripts/preflight.py . --min-score 100
 For a reproducible TagSignal issue, open an
 [issue](https://github.com/forrestsweet/tagsignal/issues). For ShipSkeptic,
 use its [issue tracker](https://github.com/forrestsweet/shipskeptic/issues).
+For Codex Sidebar Kit compatibility reports, use its
+[issue tracker](https://github.com/forrestsweet/codex-sidebar-kit/issues).
 For a private security report, use the relevant repository's security
 advisory form.
