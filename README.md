@@ -72,7 +72,9 @@ never executes the repository being reviewed, and is also a composite GitHub
 Action that publishes its report to the workflow job summary.
 
 Try the [browser preview](https://forrestsweet.github.io/shipskeptic/) with a
-public repository, or run the fuller local scanner:
+public repository, open its
+[bundled example report](https://forrestsweet.github.io/shipskeptic/?example=1)
+without making an API request, or run the fuller local scanner:
 
 ```sh
 git clone https://github.com/forrestsweet/shipskeptic.git
@@ -80,11 +82,12 @@ cd shipskeptic
 python3 scripts/preflight.py . --min-score 100
 ```
 
-- Current release: [`v0.4.4`](https://github.com/forrestsweet/shipskeptic/releases/tag/v0.4.4)
+- Current release: [`v0.4.7`](https://github.com/forrestsweet/shipskeptic/releases/tag/v0.4.7)
 - License: MIT
-- Evidence: 53 Python tests, 38 browser tests, five Python CI jobs across
-  3.9-3.13, a passing action-smoke job, a successful GitHub Pages deploy, and
-  license-text checks covering 13 common OSI-approved families.
+- Evidence: 60 Python tests, 47 Node browser tests, five Python CI jobs across
+  3.9-3.13, a passing action-smoke job, a successful GitHub Pages deploy, a
+  real Chrome desktop/mobile check, fixture parity for the bundled example,
+  and license-text checks covering 13 common OSI-approved families.
 
 ## Other public work
 
