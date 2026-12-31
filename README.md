@@ -24,9 +24,9 @@ cd shipskeptic
 python3 scripts/preflight.py . --min-score 100
 ```
 
-- Current release: [`v0.2.0`](https://github.com/forrestsweet/shipskeptic/releases/tag/v0.2.0)
+- Current release: [`v0.2.1`](https://github.com/forrestsweet/shipskeptic/releases/tag/v0.2.1)
 - License: MIT
-- Evidence: 17 unit tests, five Python CI jobs across 3.9-3.13, and a passing
+- Evidence: 21 unit tests, five Python CI jobs across 3.9-3.13, and a passing
   action-smoke job that exercises the published composite action.
 
 ## Other public work
