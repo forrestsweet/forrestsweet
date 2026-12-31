@@ -20,6 +20,8 @@ capability; embedded apps can prepare a task in the native Codex composer
 while the user stays in control of sending it. The local runtime stays on
 loopback and does not patch `app.asar`.
 
+![Codex Sidebar Kit showing three custom sidebar menus and an embedded agent task board](https://raw.githubusercontent.com/forrestsweet/codex-sidebar-kit/0945d0373afd020212a3bdba3f29189ecd3b7d9b/docs/assets/codex-sidebar-kit-hero.png)
+
 ```sh
 git clone https://github.com/forrestsweet/codex-sidebar-kit.git
 cd codex-sidebar-kit
