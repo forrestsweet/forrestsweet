@@ -120,6 +120,30 @@ python3 scripts/preflight.py . --min-score 100
   ignored without reading their contents. Unsupported platforms fail closed
   with exit status 2 and emit no score.
 
+### [PasteWarden](https://github.com/forrestsweet/pastewarden)
+
+A local clipboard safety scanner for dangerous shell pastes, credential-shaped
+tokens, and address swaps. The native Blood 0.0.28 watcher reports pattern names
+without echoing clipboard contents and declares no network capability. A
+zero-dependency browser page offers the same defensive checks with a strict
+content security policy and `connect-src 'none'`.
+
+Try the [static browser scanner](https://forrestsweet.github.io/pastewarden/),
+or inspect the release notes and checksums for native Linux and macOS builds.
+
+- Current release: [`v0.1.0`](https://github.com/forrestsweet/pastewarden/releases/tag/v0.1.0)
+- License: MIT
+- Evidence: 10 Blood unit tests, passing `blood check` and zero `blood lint`
+  findings, an eight-group native `selftest`, clipboard integration smoke tests
+  on macOS and in Linux CI with a fake Wayland clipboard, successful Verify,
+  Pages, and Release Actions, and real Chrome desktop/mobile checks. The
+  release includes a Linux x86_64 archive built in Actions and a macOS arm64
+  archive built locally from the same tagged source and pinned compiler, each
+  with an adjacent SHA-256 file.
+- Boundary: deterministic pattern matching cannot prove safety, and polling
+  leaves a race between inspection and the user's paste. A physical Linux
+  desktop session has not yet been exercised in release evidence.
+
 ## Other public work
 
 - [`schema-atlas`](https://github.com/forrestsweet/schema-atlas) - Local-first
@@ -149,6 +173,9 @@ For a reproducible PolicyFit issue, open its
 TagSignal issue, open an
 [issue](https://github.com/forrestsweet/tagsignal/issues). For ShipSkeptic,
 use its [issue tracker](https://github.com/forrestsweet/shipskeptic/issues).
+For PasteWarden, use its
+[issue tracker](https://github.com/forrestsweet/pastewarden/issues) with a
+synthetic sample and no real credentials or clipboard contents.
 For Codex Sidebar Kit compatibility reports, use its
 [issue tracker](https://github.com/forrestsweet/codex-sidebar-kit/issues).
 For a private security report, use the relevant repository's security
