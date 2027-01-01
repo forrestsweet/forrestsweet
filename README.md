@@ -204,16 +204,20 @@ cd shipskeptic
 python3 scripts/preflight.py . --min-score 100
 ```
 
-- Current release: [`v0.4.26`](https://github.com/forrestsweet/shipskeptic/releases/tag/v0.4.26)
+- Current release: [`v0.4.27`](https://github.com/forrestsweet/shipskeptic/releases/tag/v0.4.27)
 - License: MIT
-- Evidence: 203 Python tests with one platform-conditioned skip where
+- Evidence: 213 Python tests with one platform-conditioned skip where
   applicable, 93 Node tests, an eight-job Python and
   Node CI matrix including Windows Python 3.13, a successful GitHub Pages
   deploy, real Chrome desktop and mobile checks, and fixture parity for the
   bundled example.
   Unsupported platforms fail closed with exit status 2 and emit no score;
   Action summary and output paths are validated before scanning. The
-  `v0.4.26` release binds browser preview updates to the latest initiated
+  `v0.4.27` release covers curl stdin config aliases, shell parameter
+  modifiers, Rust literal parsing, fail-closed directory traversal and file
+  identity checks, nested block comments, RST inline Quickstart evidence,
+  shared Markdown/RST Quickstart headings, and Markdown reference images.
+  The `v0.4.26` release binds browser preview updates to the latest initiated
   analysis so stale results, errors, loading text, and button state cannot
   overwrite replacement input. The `v0.4.24` and `v0.4.25` releases expand
   redaction for OpenSSL `-k`, Azure and Twine connection strings, `cargo login`,
