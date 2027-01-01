@@ -204,19 +204,22 @@ cd shipskeptic
 python3 scripts/preflight.py . --min-score 100
 ```
 
-- Current release: [`v0.4.27`](https://github.com/forrestsweet/shipskeptic/releases/tag/v0.4.27)
+- Current release: [`v0.4.28`](https://github.com/forrestsweet/shipskeptic/releases/tag/v0.4.28)
 - License: MIT
-- Evidence: 213 Python tests with one platform-conditioned skip where
-  applicable, 93 Node tests, an eight-job Python and
+- Evidence: 215 Python tests with one platform-conditioned skip where
+  applicable, 95 Node tests, an eight-job Python and
   Node CI matrix including Windows Python 3.13, a successful GitHub Pages
   deploy, real Chrome desktop and mobile checks, and fixture parity for the
   bundled example.
   Unsupported platforms fail closed with exit status 2 and emit no score;
   Action summary and output paths are validated before scanning. The
-  `v0.4.27` release covers curl stdin config aliases, shell parameter
-  modifiers, Rust literal parsing, fail-closed directory traversal and file
-  identity checks, nested block comments, RST inline Quickstart evidence,
-  shared Markdown/RST Quickstart headings, and Markdown reference images.
+  `v0.4.28` release parses indented CommonMark code blocks without treating
+  paragraph continuations as code and filters generated theme or template HTML
+  out of visible-proof evidence. The `v0.4.27` release covers curl stdin
+  config aliases, shell parameter modifiers, Rust literal parsing, fail-closed
+  directory traversal and file identity checks, nested block comments, RST
+  inline Quickstart evidence, shared Markdown/RST Quickstart headings, and
+  Markdown reference images.
   The `v0.4.26` release binds browser preview updates to the latest initiated
   analysis so stale results, errors, loading text, and button state cannot
   overwrite replacement input. The `v0.4.24` and `v0.4.25` releases expand
