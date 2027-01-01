@@ -17,6 +17,7 @@ checked against published release evidence before changes are pushed.
 
 | Project | Use it for | Try it |
 | --- | --- | --- |
+| [MCP Dossier](https://github.com/forrestsweet/mcp-dossier) | Probe stdio and Streamable HTTP MCP servers and export offline, redacted review reports | [live demo](https://forrestsweet.github.io/mcp-dossier/) |
 | [SkillQuarantine](https://github.com/forrestsweet/skillquarantine) | Quarantine, hash, and statically inspect third-party Agent Skills before installation | [v0.3.0 release](https://github.com/forrestsweet/skillquarantine/releases/tag/v0.3.0) |
 | [ShipSkeptic](https://github.com/forrestsweet/shipskeptic) | Read-only GitHub launch preflight with explicit evidence boundaries | [browser preview](https://forrestsweet.github.io/shipskeptic/) |
 | [PolicyFit](https://github.com/forrestsweet/policyfit) | Read a repository's AI contribution rules and inspect a commit-pinned policy index | [policy index](https://forrestsweet.github.io/policyfit/policy-index.html) |
@@ -25,6 +26,27 @@ checked against published release evidence before changes are pushed.
 | [Agent Replay](https://github.com/forrestsweet/dsh-agent-replay) | Replay a Harness session and export a redacted, interactive replay | [offline Studio](https://forrestsweet.github.io/dsh-agent-replay/studio.html) |
 
 ## Featured projects
+
+### [MCP Dossier](https://github.com/forrestsweet/mcp-dossier)
+
+A new, from-scratch Python tool that probes stdio and Streamable HTTP MCP
+servers and turns their declared capabilities into a self-contained, offline
+HTML report, JSON manifest, `llms.txt`, and SVG badge. It rejects cross-origin
+redirects that would forward request headers, bounds HTTP and SSE responses,
+redacts common credentials and sensitive arguments, and surfaces deterministic
+review signals without executing tool calls. Its HTML uses a network-blocking
+CSP and renders reported content through `textContent`.
+
+Try the [live demo](https://forrestsweet.github.io/mcp-dossier/) without
+connecting a local server, or inspect the
+[`v0.1.0` release](https://github.com/forrestsweet/mcp-dossier/releases/tag/v0.1.0).
+
+- License: MIT
+- Evidence: 18 passing local unit tests, a green Python 3.10/3.13/3.14 CI
+  matrix, and desktop/mobile browser checks of the published static report.
+- Boundary: Dossier records declared behavior and deterministic static signals.
+  It is review evidence, not a safety certificate, and it does not prove that
+  an MCP server is harmless.
 
 ### [PolicyFit](https://github.com/forrestsweet/policyfit)
 
