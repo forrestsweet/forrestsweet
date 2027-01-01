@@ -65,11 +65,14 @@ npx --yes github:forrestsweet/conflict-dossier \
 ### [Commit Receipt](https://github.com/forrestsweet/commitreceipt)
 
 An independently created, zero-runtime-dependency Node.js CLI and static
-browser workspace that turns a local Git commit range into a shareable receipt.
-It computes commit facts locally, fingerprints the canonical binary Git diff
-with SHA-256, extracts declared collaboration and AI-assistance trailers, and
-emits deterministic SVG, Markdown, and schema-versioned JSON. No repository
-data is uploaded and no model or network service is contacted.
+browser workspace, plus a composite GitHub Action that turns a local Git commit
+range into a shareable receipt. It computes commit facts locally, fingerprints
+the canonical binary Git diff with SHA-256, extracts declared collaboration and
+AI-assistance trailers, and emits deterministic SVG, Markdown, and
+schema-versioned JSON. The Action exposes all three workspace-relative paths as
+step outputs and validates traversal, symbolic links, prefixes, and
+author-declared verification lines. No repository data is uploaded and no
+model or network service is contacted.
 
 Open the [offline browser workspace](https://forrestsweet.github.io/commitreceipt/)
 or create all receipt formats for the current commit:
@@ -78,19 +81,22 @@ or create all receipt formats for the current commit:
 npx --yes github:forrestsweet/commitreceipt --all receipt
 ```
 
-- Current release: [`v0.1.0`](https://github.com/forrestsweet/commitreceipt/releases/tag/v0.1.0)
+- Current release: [`v0.2.0`](https://github.com/forrestsweet/commitreceipt/releases/tag/v0.2.0)
 - Requirements: Node.js 20+ and Git
 - License: MIT
-- Evidence: 6/6 Node tests, passing `npm run check`, `npm run docs:build`, and
-  `npm pack --dry-run`; a passing Node.js 20/22/24 CI matrix and Pages deploy at
-  the tagged commit. The browser workspace switches receipt themes, imports
-  local JSON by picker or drag and drop, and downloads escaped SVG and Markdown
-  without sending the file anywhere.
+- Evidence: 8/8 Node tests, passing `npm run check`, `npm run docs:build`, and
+  `npm pack --dry-run`; a passing Node.js 20/22/24 CI matrix, a hosted-runner
+  Action smoke test using `uses: ./`, and a Pages deploy at the tagged commit.
+  The browser workspace switches receipt themes, imports local JSON by picker
+  or drag and drop, and downloads escaped SVG and Markdown without sending the
+  file anywhere.
 - Boundary: verification outcomes are explicitly labeled `author-declared`
   because `commitreceipt` does not execute commands or independently attest to
-  test results. The diff fingerprint supports later byte comparison but is not
-  a security, licensing, authorship, or readiness certificate, and absent
-  trailers are not treated as proof that AI was not involved.
+  test results. The Action installs no packages, makes no network requests,
+  and executes none of the commands listed in `checks`. The diff fingerprint
+  supports later byte comparison but is not a security, licensing, authorship,
+  or readiness certificate, and absent trailers are not treated as proof that
+  AI was not involved.
 
 ### [MCP Dossier](https://github.com/forrestsweet/mcp-dossier)
 
