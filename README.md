@@ -204,30 +204,27 @@ cd shipskeptic
 python3 scripts/preflight.py . --min-score 100
 ```
 
-- Current release: [`v0.4.28`](https://github.com/forrestsweet/shipskeptic/releases/tag/v0.4.28)
+- Current release: [`v0.4.32`](https://github.com/forrestsweet/shipskeptic/releases/tag/v0.4.32)
 - License: MIT
-- Evidence: 215 Python tests with one platform-conditioned skip where
-  applicable, 95 Node tests, an eight-job Python and
+- Evidence: 228 Python tests with one platform-conditioned skip where
+  applicable, 98 Node tests, an eight-job Python and
   Node CI matrix including Windows Python 3.13, a successful GitHub Pages
   deploy, real Chrome desktop and mobile checks, and fixture parity for the
   bundled example.
   Unsupported platforms fail closed with exit status 2 and emit no score;
   Action summary and output paths are validated before scanning. The
-  `v0.4.28` release parses indented CommonMark code blocks without treating
-  paragraph continuations as code and filters generated theme or template HTML
-  out of visible-proof evidence. The `v0.4.27` release covers curl stdin
-  config aliases, shell parameter modifiers, Rust literal parsing, fail-closed
-  directory traversal and file identity checks, nested block comments, RST
-  inline Quickstart evidence, shared Markdown/RST Quickstart headings, and
-  Markdown reference images.
-  The `v0.4.26` release binds browser preview updates to the latest initiated
-  analysis so stale results, errors, loading text, and button state cannot
-  overwrite replacement input. The `v0.4.24` and `v0.4.25` releases expand
-  redaction for OpenSSL `-k`, Azure and Twine connection strings, `cargo login`,
-  `snyk auth`, and `xargs` credential pipelines, while replacing wall-clock
-  shell-variable checks with deterministic lookup bounds. Earlier hardening
-  covers anchored reads, malformed input, ambiguous shell parsing, and
-  expanded credential redaction.
+  `v0.4.32` release expands OpenSSL `-K`, stdin pipeline, HTTPie authentication,
+  shell prompt assignment, and `local` declaration redaction; makes
+  shell-variable scanning linear on malformed input; preserves taint across
+  separate fenced shell blocks; bounds C++ raw-string parsing; tightens Python
+  test detection and malformed visual URLs; rejects `.lock` Git refs; and
+  ignores prerequisite prose around inline commands. The `v0.4.30` and
+  `v0.4.31` releases recognize manifest support routes and common
+  release-history files without echoing URLs. Earlier
+  `v0.4.24`-`v0.4.28` releases cover expanded credential redaction,
+  deterministic lookup bounds, anchored reads, malformed input, ambiguous
+  shell parsing, Rust literal parsing, RST inline commands, and indented
+  Markdown code blocks.
 
 ### [PasteWarden](https://github.com/forrestsweet/pastewarden)
 
