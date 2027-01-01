@@ -19,7 +19,7 @@ checked against published release evidence before changes are pushed.
 | --- | --- | --- |
 | [SkillQuarantine](https://github.com/forrestsweet/skillquarantine) | Quarantine, hash, and statically inspect third-party Agent Skills before installation | [v0.3.0 release](https://github.com/forrestsweet/skillquarantine/releases/tag/v0.3.0) |
 | [ShipSkeptic](https://github.com/forrestsweet/shipskeptic) | Read-only GitHub launch preflight with explicit evidence boundaries | [browser preview](https://forrestsweet.github.io/shipskeptic/) |
-| [PolicyFit](https://github.com/forrestsweet/policyfit) | Read a repository's AI contribution rules before opening a pull request | [browser report](https://forrestsweet.github.io/policyfit/) |
+| [PolicyFit](https://github.com/forrestsweet/policyfit) | Read a repository's AI contribution rules and inspect a commit-pinned policy index | [policy index](https://forrestsweet.github.io/policyfit/policy-index.html) |
 | [AssistLedger](https://github.com/forrestsweet/assistledger) | Record and verify explicit AI-assistance trailers in Git history | [browser scanner](https://forrestsweet.github.io/assistledger/) |
 | [TagSignal](https://github.com/forrestsweet/tagsignal) | Turn public GitHub release facts into SVG and JSON evidence | [browser workbench](https://forrestsweet.github.io/tagsignal/) |
 | [Agent Replay](https://github.com/forrestsweet/dsh-agent-replay) | Export a redacted, interactive replay of an agent session | [synthetic demo](https://forrestsweet.github.io/dsh-agent-replay/) |
@@ -28,30 +28,39 @@ checked against published release evidence before changes are pushed.
 
 ### [PolicyFit](https://github.com/forrestsweet/policyfit)
 
-A zero-dependency CLI, read-only GitHub Action, static browser app, and
-portable Agent Skill that reads a repository's own AI contribution rules before
-a pull request is opened. It quotes the matching text with file paths and line
-numbers, separates disclosure requirements from prohibitions and restrictions,
-and makes every result inspectable without uploading repository text or
-embedding a token.
+A zero-dependency CLI, read-only GitHub Action, static browser app, portable
+Agent Skill, and commit-pinned AI Contribution Policy Index that read a
+repository's own rules before a pull request is opened. PolicyFit quotes the
+matching text with file paths and line numbers, separates disclosure
+requirements from prohibitions and restrictions, and makes every result
+inspectable without uploading repository text or embedding a token.
 
-Try the [browser report](https://forrestsweet.github.io/policyfit/?repo=Homebrew%2Fbrew)
+Explore the [AI Contribution Policy Index](https://forrestsweet.github.io/policyfit/policy-index.html),
+open a [browser report](https://forrestsweet.github.io/policyfit/?repo=Homebrew%2Fbrew),
 or inspect a public repository from the command line:
 
 ```sh
 npx --yes github:forrestsweet/policyfit Homebrew/brew
 ```
 
-Or run it read-only in a workflow with `forrestsweet/policyfit@v0.2.0`, which
+Or run it read-only in a workflow with `forrestsweet/policyfit@v0.3.0`, which
 writes escaped Markdown and JSON reports plus structured outputs.
 
-- Current release: [`v0.2.0`](https://github.com/forrestsweet/policyfit/releases/tag/v0.2.0)
+- Current release: [`v0.3.0`](https://github.com/forrestsweet/policyfit/releases/tag/v0.3.0)
 - License: MIT
-- Evidence: 37 Node tests, a passing Node.js 20/22/24 CI matrix, a successful
-  local-and-remote Action smoke job, a successful GitHub Pages deploy, and real
-  Chrome desktop/mobile checks covering report rendering, filtering, JSON
-  download, missing-repository errors, and bounded GitHub API reads. A missing
-  signal is explicitly reported as not permission.
+- Policy snapshot: 51 manually selected public repositories across six
+  categories, 295 candidate files, and 263 quoted signals: 5 explicit
+  prohibitions, 25 conditional or restricted cases, 10 context- or
+  permission-only cases, and 11 with no signal detected. All 51 entries are
+  pinned to full 40-character commit SHAs. The sample is non-random and
+  non-representative; heuristics can miss or misread text, a missing signal is
+  not permission, and the index is not legal advice or an endorsement. The
+  underlying data is available as [JSON](https://forrestsweet.github.io/policyfit/data/policy-index.json).
+- Evidence: 45 Node tests, a passing Node.js 20/22/24 CI matrix, a successful
+  Action smoke job, successful tests and Pages deployments for `v0.3.0`, and
+  local and public browser checks covering the 51-entry index, search,
+  filtering, collapsed quotations, commit links, report rendering, JSON
+  download, missing-repository errors, and bounded GitHub API reads.
 
 ### [SkillQuarantine](https://github.com/forrestsweet/skillquarantine)
 
