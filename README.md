@@ -207,16 +207,21 @@ cd shipskeptic
 python3 scripts/preflight.py . --min-score 100
 ```
 
-- Current release: [`v0.4.34`](https://github.com/forrestsweet/shipskeptic/releases/tag/v0.4.34)
+- Current release: [`v0.4.35`](https://github.com/forrestsweet/shipskeptic/releases/tag/v0.4.35)
 - License: MIT
-- Evidence: 245 Python tests with one platform-conditioned skip where
-  applicable, 98 Node tests, an eight-job Python and
+- Evidence: 254 Python tests with one platform-conditioned skip where
+  applicable, 105 Node tests, an eight-job Python and
   Node CI matrix including Windows Python 3.13, a successful GitHub Pages
   deploy, real Chrome desktop and mobile checks, and fixture parity for the
   bundled example.
   Unsupported platforms fail closed with exit status 2 and emit no score;
   Action summary and output paths are validated before scanning. The
-  `v0.4.34` release traces URL userinfo and query credentials to shell
+  `v0.4.35` release redacts percent-encoded sensitive URL query keys and
+  covers npm token options, shell `+=` assignments, unsourced sensitive
+  `read`, `chpasswd`, and truthy `passwd --stdin` pipelines. It also tightens
+  Python, JavaScript, and PHP test evidence, escapes `::` in raw CLI JSON
+  output to isolate workflow commands, and recognizes more support headings.
+  The `v0.4.34` release traces URL userinfo and query credentials to shell
   assignments, recognizes shell read, declaration, indirect-reference, and
   nameref flows, and tightens Redis, HTTPie, xargs, Quickstart, Ruby, and RST
   handling. The `v0.4.33` release redacts sensitive HTTP headers and Redis
