@@ -22,7 +22,7 @@ checked against published release evidence before changes are pushed.
 | [PolicyFit](https://github.com/forrestsweet/policyfit) | Read a repository's AI contribution rules and inspect a commit-pinned policy index | [policy index](https://forrestsweet.github.io/policyfit/policy-index.html) |
 | [AssistLedger](https://github.com/forrestsweet/assistledger) | Record and verify explicit AI-assistance trailers in Git history | [browser scanner](https://forrestsweet.github.io/assistledger/) |
 | [TagSignal](https://github.com/forrestsweet/tagsignal) | Turn public GitHub release facts into SVG and JSON evidence | [browser workbench](https://forrestsweet.github.io/tagsignal/) |
-| [Agent Replay](https://github.com/forrestsweet/dsh-agent-replay) | Export a redacted, interactive replay of an agent session | [synthetic demo](https://forrestsweet.github.io/dsh-agent-replay/) |
+| [Agent Replay](https://github.com/forrestsweet/dsh-agent-replay) | Replay a Harness session and export a redacted, interactive replay | [offline Studio](https://forrestsweet.github.io/dsh-agent-replay/studio.html) |
 
 ## Featured projects
 
@@ -260,43 +260,46 @@ or inspect the release notes and checksums for native Linux and macOS builds.
 ### [Agent Replay](https://github.com/forrestsweet/dsh-agent-replay)
 
 A DeepSeek Harness plugin that turns real agent sessions into a searchable
-timeline and exports a standalone, interactive HTML replay. Exported files
-exclude hidden reasoning and system/context events, and redact common local
-paths and credential shapes. The plugin runs in the Harness web client without
-uploading session content or requiring another model key.
+timeline and exports standalone HTML, Markdown, or reopenable snapshots.
+Exported files exclude hidden reasoning and system/context events, then apply
+redaction for common local paths and credential shapes. The plugin runs in the
+Harness web client without uploading session content or requiring another
+model key. An install-free, local-only Studio can open JSON files, pasted
+JSON, or a synthetic sample, select turns, preview the exact output, and
+download it without network access.
 
-Try the [install-free synthetic demo](https://forrestsweet.github.io/dsh-agent-replay/)
-in a browser. It uses fictional events, makes no API request, and carries an
-explicit Codex (OpenAI) assistance disclosure.
+Try the [install-free offline Studio](https://forrestsweet.github.io/dsh-agent-replay/studio.html)
+or the [synthetic demo](https://forrestsweet.github.io/dsh-agent-replay/) in a
+browser. Both make no API request and carry an explicit Codex (OpenAI)
+assistance disclosure.
 
 Install the prebuilt release package after verifying its checksum:
 
 ```sh
-curl -fLO https://github.com/forrestsweet/dsh-agent-replay/releases/download/v0.3.1/dsh-agent-replay-0.3.1.tgz
-curl -fLO https://github.com/forrestsweet/dsh-agent-replay/releases/download/v0.3.1/dsh-agent-replay-0.3.1.tgz.sha256
-shasum -a 256 -c dsh-agent-replay-0.3.1.tgz.sha256
-dsh plugin --profile web add ./dsh-agent-replay-0.3.1.tgz
+curl -fLO https://github.com/forrestsweet/dsh-agent-replay/releases/download/v0.5.0/dsh-agent-replay-0.5.0.tgz
+curl -fLO https://github.com/forrestsweet/dsh-agent-replay/releases/download/v0.5.0/dsh-agent-replay-0.5.0.tgz.sha256
+shasum -a 256 -c dsh-agent-replay-0.5.0.tgz.sha256
+dsh plugin --profile web add ./dsh-agent-replay-0.5.0.tgz
 ```
 
 Use `sha256sum -c` instead on Linux. The prebuilt package does not run a
 `prepare` build or require `allowBuilds`; the project README documents the
 reviewed commit-pinned source path for source installs.
 
-- Current release: [`v0.3.1`](https://github.com/forrestsweet/dsh-agent-replay/releases/tag/v0.3.1)
+- Current release: [`v0.5.0`](https://github.com/forrestsweet/dsh-agent-replay/releases/tag/v0.5.0)
 - Compatibility: DeepSeek Harness `0.4.0-rc.2` and Cordis `~4.3.0`; Node.js
   `^24.22.3 || >=26.13.1`. Harness remains pre-1.0, so its client slots and
   snapshot contracts may change.
 - License: MIT
-- Evidence: `pnpm check` passed strict typecheck, build, the synthetic demo,
-  and all 6 tests. The prebuilt tarball contains 14 files (201,327 bytes;
-  SHA-256 `97bedfbb352ce059eac04b09cb5c61d9028e9b3d3622655d4c0999f317091ab0`).
-  Two clean DeepSeek Harness `0.4.0-rc.2` / pnpm 11.25 profiles installed it
-  from the local artifact and from freshly downloaded public Release assets,
-  both with exit status 0 and no `prepare` or `allowBuilds`; the demo and
-  client bundle returned HTTP 200, and CI and Pages succeeded. The browser
-  check did not exercise replay-tab clicks with an active session. The npm
-  registry package remains unpublished; use the verified Release tarball or
-  the commit-pinned source instructions.
+- Evidence: `pnpm check` passed with 20/20 Node tests; `npm pack --dry-run
+  --ignore-scripts` and repository diff/scan checks passed. The prebuilt
+  tarball is 243,581 bytes with SHA-256
+  `8b1356b9cf6f72bbb211bb3fac00d272a144221924a26ba68b17937d79dc3695`.
+  CI and Pages succeeded for the tagged commit, and the public offline Studio
+  returned HTTP 200. Headless Chrome checks at 1440x900 and 390x844 found no
+  console error, page error, external request, or horizontal overflow. The
+  npm registry package remains unpublished; use the verified Release tarball
+  or the commit-pinned source instructions.
 - Boundary: automatic redaction is a safety net, not a guarantee; review an
   exported replay before publishing it.
 
