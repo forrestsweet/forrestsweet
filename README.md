@@ -17,6 +17,8 @@ checked against published release evidence before changes are pushed.
 
 | Project | Use it for | Try it |
 | --- | --- | --- |
+| [Conflict Dossier](https://github.com/forrestsweet/conflict-dossier) | Turn an unresolved Git merge into a deterministic provenance and review report | [offline demo](https://forrestsweet.github.io/conflict-dossier/) |
+| [Commit Receipt](https://github.com/forrestsweet/commitreceipt) | Export a local, inspectable SVG, Markdown, and JSON receipt for a Git commit range | [browser workspace](https://forrestsweet.github.io/commitreceipt/) |
 | [MCP Dossier](https://github.com/forrestsweet/mcp-dossier) | Probe stdio and Streamable HTTP MCP servers and export offline, redacted review reports | [live demo](https://forrestsweet.github.io/mcp-dossier/) |
 | [SkillQuarantine](https://github.com/forrestsweet/skillquarantine) | Quarantine, hash, and statically inspect third-party Agent Skills before installation | [v0.3.0 release](https://github.com/forrestsweet/skillquarantine/releases/tag/v0.3.0) |
 | [ShipSkeptic](https://github.com/forrestsweet/shipskeptic) | Read-only GitHub launch preflight with explicit evidence boundaries | [browser preview](https://forrestsweet.github.io/shipskeptic/) |
@@ -27,6 +29,68 @@ checked against published release evidence before changes are pushed.
 | [Profile Medic](https://github.com/forrestsweet/dsh-profile-medic) | Diagnose DeepSeek Harness profile bundles, dependencies, lockfiles, and patches offline | [v0.1.0 release](https://github.com/forrestsweet/dsh-profile-medic/releases/tag/v0.1.0) |
 
 ## Featured projects
+
+### [Conflict Dossier](https://github.com/forrestsweet/conflict-dossier)
+
+An independently created, zero-runtime-dependency Node.js CLI that turns an
+unresolved two-sided Git merge into a deterministic evidence dossier. It maps
+ours, base, and theirs blocks back to index stages, joins the mapped lines to
+`git blame`, authors, timestamps, commits, and merge context, and flags cases
+that deserve closer review. It also parses the enhanced conflict labels and
+guard-refusal annotations shown in Weave's documentation without treating a
+guard line as source provenance.
+
+Open the [self-contained demo](https://forrestsweet.github.io/conflict-dossier/)
+or generate an offline report inside a conflicted checkout:
+
+```sh
+npx --yes github:forrestsweet/conflict-dossier \
+  --format html --output conflict-dossier.html
+```
+
+- Current release: [`v0.2.0`](https://github.com/forrestsweet/conflict-dossier/releases/tag/v0.2.0)
+- License: MIT
+- Evidence: 22/22 Node tests, a passing Node.js 20/22 CI matrix, `npm run check`,
+  `npm pack --dry-run` (21 files, 217.5 kB, zero runtime dependencies), a
+  deterministic demo with 4 files and 3 flagged files, and a successful Pages
+  deploy at the tagged commit. The CLI supports summary, versioned JSON,
+  Markdown, and escaped HTML with a network-blocking CSP, filters, search,
+  per-hunk copyable briefs, and `--no-code` redaction.
+- Boundary: it analyzes two-sided merge conflicts only and rejects rebase,
+  cherry-pick, and octopus merges. Ambiguous blocks are reported as unmapped
+  instead of guessed. It never edits the worktree, marks a conflict resolved,
+  or runs tests; binary files, submodules, and oversized text are reported
+  structurally rather than inspected line by line.
+
+### [Commit Receipt](https://github.com/forrestsweet/commitreceipt)
+
+An independently created, zero-runtime-dependency Node.js CLI and static
+browser workspace that turns a local Git commit range into a shareable receipt.
+It computes commit facts locally, fingerprints the canonical binary Git diff
+with SHA-256, extracts declared collaboration and AI-assistance trailers, and
+emits deterministic SVG, Markdown, and schema-versioned JSON. No repository
+data is uploaded and no model or network service is contacted.
+
+Open the [offline browser workspace](https://forrestsweet.github.io/commitreceipt/)
+or create all receipt formats for the current commit:
+
+```sh
+npx --yes github:forrestsweet/commitreceipt --all receipt
+```
+
+- Current release: [`v0.1.0`](https://github.com/forrestsweet/commitreceipt/releases/tag/v0.1.0)
+- Requirements: Node.js 20+ and Git
+- License: MIT
+- Evidence: 6/6 Node tests, passing `npm run check`, `npm run docs:build`, and
+  `npm pack --dry-run`; a passing Node.js 20/22/24 CI matrix and Pages deploy at
+  the tagged commit. The browser workspace switches receipt themes, imports
+  local JSON by picker or drag and drop, and downloads escaped SVG and Markdown
+  without sending the file anywhere.
+- Boundary: verification outcomes are explicitly labeled `author-declared`
+  because `commitreceipt` does not execute commands or independently attest to
+  test results. The diff fingerprint supports later byte comparison but is not
+  a security, licensing, authorship, or readiness certificate, and absent
+  trailers are not treated as proof that AI was not involved.
 
 ### [MCP Dossier](https://github.com/forrestsweet/mcp-dossier)
 
@@ -40,14 +104,20 @@ CSP and renders reported content through `textContent`.
 
 Try the [live demo](https://forrestsweet.github.io/mcp-dossier/) without
 connecting a local server, or inspect the
-[`v0.1.0` release](https://github.com/forrestsweet/mcp-dossier/releases/tag/v0.1.0).
+[`v0.1.1` release](https://github.com/forrestsweet/mcp-dossier/releases/tag/v0.1.1).
 
+- Current release: [`v0.1.1`](https://github.com/forrestsweet/mcp-dossier/releases/tag/v0.1.1)
 - License: MIT
 - Evidence: 18 passing local unit tests, a green Python 3.10/3.13/3.14 CI
-  matrix, and desktop/mobile browser checks of the published static report.
+  matrix with a package smoke job at the tagged commit, desktop/mobile browser
+  checks of the published static report, and checksum-covered single-file
+  `.pyz`, wheel, and source-distribution release artifacts. The `.pyz` runs
+  without installation on Python 3.10+.
 - Boundary: Dossier records declared behavior and deterministic static signals.
   It is review evidence, not a safety certificate, and it does not prove that
-  an MCP server is harmless.
+  an MCP server is harmless. It does not execute listed tools, call resources
+  or prompts, support the older HTTP+SSE transport, or complete interactive
+  OAuth flows.
 
 ### [PolicyFit](https://github.com/forrestsweet/policyfit)
 
@@ -175,12 +245,15 @@ npm install
 npm run codex
 ```
 
-- Current release: [`v0.1.0` early preview](https://github.com/forrestsweet/codex-sidebar-kit/releases/tag/v0.1.0)
+- Current release: [`v0.2.0`](https://github.com/forrestsweet/codex-sidebar-kit/releases/tag/v0.2.0)
 - Requirements: macOS, Node.js 22+, and Codex Desktop or ChatGPT Desktop
 - License: Apache-2.0
-- Evidence: a passing Node 22 and Node 24 direct-path CI matrix, local
-  `npm run check`, `npm audit`, and a real Chrome sandbox-iframe check covering
-  authenticated API access and task rendering.
+- Evidence: `npm run check`, a local browser preview of the configured links
+  view, and a passing Node.js 22/24 direct-path CI matrix at the tagged commit.
+  Version `0.2.0` makes each menu declare a `tasks`, `links`, or `docs` view,
+  validates link schemes and view-specific configuration, requires an exact
+  menu/origin/app-route match for iframe requests, and prefills the native
+  composer only when the editor content exactly matches the target prompt.
 - Compatibility boundary: Ubuntu CI does not launch Codex Desktop, and sidebar
   injection plus native-composer handoff rely on undocumented internals that
   may need updates after a Codex release.
@@ -230,20 +303,25 @@ cd shipskeptic
 python3 scripts/preflight.py . --min-score 100
 ```
 
-- Current release: [`v0.4.35`](https://github.com/forrestsweet/shipskeptic/releases/tag/v0.4.35)
+- Current release: [`v0.4.37`](https://github.com/forrestsweet/shipskeptic/releases/tag/v0.4.37)
 - License: MIT
-- Evidence: 254 Python tests with one platform-conditioned skip where
-  applicable, 105 Node tests, an eight-job Python and
+- Evidence: 268 Python tests with one host-specific skip where applicable, 118
+  dependency-free Node tests, an eight-job Python and
   Node CI matrix including Windows Python 3.13, a successful GitHub Pages
   deploy, real Chrome desktop and mobile checks, and fixture parity for the
   bundled example.
   Unsupported platforms fail closed with exit status 2 and emit no score;
   Action summary and output paths are validated before scanning. The
-  `v0.4.35` release redacts percent-encoded sensitive URL query keys and
-  covers npm token options, shell `+=` assignments, unsourced sensitive
-  `read`, `chpasswd`, and truthy `passwd --stdin` pipelines. It also tightens
-  Python, JavaScript, and PHP test evidence, escapes `::` in raw CLI JSON
-  output to isolate workflow commands, and recognizes more support headings.
+  `v0.4.37` release expands credential redaction and taint propagation through
+  URL userinfo, encoded query keys, package registries, shell arrays and
+  positional parameters, aliases, archives, and additional database and cloud
+  clients; it also hardens JavaScript regex masking and bounds hostile
+  percent-key, malformed Markdown, and repeated scans. The `v0.4.35` release
+  redacts percent-encoded sensitive URL query keys and covers npm token
+  options, shell `+=` assignments, unsourced sensitive `read`, `chpasswd`, and
+  truthy `passwd --stdin` pipelines. It also tightens Python, JavaScript, and
+  PHP test evidence, escapes `::` in raw CLI JSON output to isolate workflow
+  commands, and recognizes more support headings.
   The `v0.4.34` release traces URL userinfo and query credentials to shell
   assignments, recognizes shell read, declaration, indirect-reference, and
   nameref flows, and tightens Redis, HTTPie, xargs, Quickstart, Ruby, and RST
@@ -261,7 +339,7 @@ python3 scripts/preflight.py . --min-score 100
 ### [PasteWarden](https://github.com/forrestsweet/pastewarden)
 
 A local clipboard safety scanner for dangerous shell pastes, credential-shaped
-tokens, and address swaps. The native Blood 0.0.28 watcher reports pattern names
+tokens, and address swaps. The native Blood 0.0.30 watcher reports pattern names
 without echoing clipboard contents and declares no network capability. A
 zero-dependency browser page offers the same defensive checks with a strict
 content security policy and `connect-src 'none'`.
@@ -269,17 +347,18 @@ content security policy and `connect-src 'none'`.
 Try the [static browser scanner](https://forrestsweet.github.io/pastewarden/),
 or inspect the release notes and checksums for native Linux and macOS builds.
 
-- Current release: [`v0.2.0`](https://github.com/forrestsweet/pastewarden/releases/tag/v0.2.0)
+- Current release: [`v0.2.1`](https://github.com/forrestsweet/pastewarden/releases/tag/v0.2.1)
 - License: MIT
 - Evidence: 11 Blood unit tests, passing `blood check` and zero `blood lint`
   findings, a ten-group native `selftest`, clipboard integration smoke tests
   on macOS and in Linux CI with a fake Wayland clipboard, successful Verify,
-  Pages, and Release Actions, and real Chrome desktop/mobile checks. The
-  v0.2.0 release carries the last observed Bitcoin, Ethereum, and Tron address
-  separately across unrelated clipboard copies in the watcher process. It
-  includes a Linux x86_64 archive built in Actions and a macOS arm64 archive
-  built locally from the same tagged source and pinned compiler, each with an
-  adjacent SHA-256 file.
+  Pages, and Release Actions, and real Chrome desktop/mobile checks. Version
+  `0.2.1` rebuilds and re-verifies the unchanged detector and CLI surface on
+  Blood 0.0.30; its Linux x86_64 archive is built in Actions and its macOS
+  arm64 archive is built locally from the same tagged source and pinned
+  compiler, each with an adjacent SHA-256 file. The watcher carries the last
+  observed Bitcoin, Ethereum, and Tron address separately across unrelated
+  clipboard copies for the lifetime of its process.
 - Boundary: deterministic pattern matching cannot prove safety, and polling
   leaves a race between inspection and the user's paste. Per-chain address
   memory lasts only for the watcher process lifetime and is not persisted. A
@@ -367,6 +446,15 @@ minimal commit-message example and no private repository data.
 For SkillQuarantine, report reproducible bypasses or false positives in its
 [issue tracker](https://github.com/forrestsweet/skillquarantine/issues) with
 inert payloads and no real credentials.
+For Conflict Dossier, use its
+[issue tracker](https://github.com/forrestsweet/conflict-dossier/issues) with a
+synthetic merge reproducer and no private repository content.
+For Commit Receipt, use its
+[issue tracker](https://github.com/forrestsweet/commitreceipt/issues) with a
+minimal synthetic repository or redacted receipt JSON and no private history.
+For MCP Dossier, use its
+[issue tracker](https://github.com/forrestsweet/mcp-dossier/issues) with a
+minimal synthetic server and no production endpoint or real credentials.
 For Agent Replay, use its
 [issue tracker](https://github.com/forrestsweet/dsh-agent-replay/issues) with
 the Harness and plugin versions and a redacted export if needed.
