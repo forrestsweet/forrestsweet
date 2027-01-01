@@ -13,6 +13,17 @@ hidden process or a polished pitch.
 This profile README is updated with disclosed Codex/OpenAI assistance and is
 checked against published release evidence before changes are pushed.
 
+## Start here
+
+| Project | Use it for | Try it |
+| --- | --- | --- |
+| [SkillQuarantine](https://github.com/forrestsweet/skillquarantine) | Quarantine, hash, and statically inspect third-party Agent Skills before installation | [v0.3.0 release](https://github.com/forrestsweet/skillquarantine/releases/tag/v0.3.0) |
+| [ShipSkeptic](https://github.com/forrestsweet/shipskeptic) | Read-only GitHub launch preflight with explicit evidence boundaries | [browser preview](https://forrestsweet.github.io/shipskeptic/) |
+| [PolicyFit](https://github.com/forrestsweet/policyfit) | Read a repository's AI contribution rules before opening a pull request | [browser report](https://forrestsweet.github.io/policyfit/) |
+| [AssistLedger](https://github.com/forrestsweet/assistledger) | Record and verify explicit AI-assistance trailers in Git history | [browser scanner](https://forrestsweet.github.io/assistledger/) |
+| [TagSignal](https://github.com/forrestsweet/tagsignal) | Turn public GitHub release facts into SVG and JSON evidence | [browser workbench](https://forrestsweet.github.io/tagsignal/) |
+| [Agent Replay](https://github.com/forrestsweet/dsh-agent-replay) | Export a redacted, interactive replay of an agent session | [synthetic demo](https://forrestsweet.github.io/dsh-agent-replay/) |
+
 ## Featured projects
 
 ### [PolicyFit](https://github.com/forrestsweet/policyfit)
@@ -44,36 +55,38 @@ writes escaped Markdown and JSON reports plus structured outputs.
 
 ### [SkillQuarantine](https://github.com/forrestsweet/skillquarantine)
 
-A zero-runtime-dependency CLI and portable Agent Skill that treats third-party
-Agent Skills like untrusted packages. It resolves a GitHub ref to an immutable
-commit, quarantines and hashes the file tree, reports static prompt and
-capability risks without executing skill content, and installs only the exact
-manifest ID a reviewer explicitly approves. Later verification detects
-modified, missing, added, and mode-changed files.
+A zero-runtime-dependency CLI, portable Agent Skill, and read-only `node20`
+GitHub Action that treat third-party Agent Skills like untrusted packages. The
+CLI resolves a GitHub ref to an immutable commit, quarantines and hashes the
+file tree, reports static prompt and capability risks without executing skill
+content, and installs only the exact manifest ID a reviewer explicitly
+approves. Later verification detects modified, missing, added, and
+mode-changed files. The Action can gate a pinned source in CI without
+installing, approving, or executing it.
 
 Inspect the bundled clean example without installing anything:
 
 ```sh
 git clone https://github.com/forrestsweet/skillquarantine.git
 cd skillquarantine
-node bin/skillquarantine.mjs examine forrestsweet/skillquarantine@v0.2.0 \
+node bin/skillquarantine.mjs examine forrestsweet/skillquarantine@v0.3.0 \
   --path examples/clean-skill
 ```
 
-- Current release: [`v0.2.0`](https://github.com/forrestsweet/skillquarantine/releases/tag/v0.2.0)
+- Current release: [`v0.3.0`](https://github.com/forrestsweet/skillquarantine/releases/tag/v0.3.0)
 - License: MIT
-- Evidence: 37 Node tests passing on Node.js 24.22.1, a passing Node.js
-  20/22/24 CI matrix, a 27-file tarball dry run, and a remote smoke run that
-  resolved the annotated `v0.2.0` tag to its exact commit. The repository
-  discloses Codex (OpenAI) assistance in its README, development guide,
-  commits, tag, and release.
+- Evidence: 41 Node tests, a passing Node.js 20/22/24 CI matrix covering tests,
+  syntax checks, CLI smoke, and `npm pack --dry-run`, plus an Action smoke job
+  that inspects both a workspace clean skill and the pinned `v0.3.0` risky
+  fixture. The repository discloses Codex (OpenAI) assistance in its README,
+  development guide, commits, tags, and releases.
 - Boundary: static analysis is evidence for review, not a safety certificate.
   SkillQuarantine does not sandbox the agent that later reads an approved skill
   and does not support private GitHub repositories. It currently runs from a
   checkout and is not published to npm. Version `0.2.0` was renamed from
   SkillGate before adoption because an unrelated earlier tool and paper used
   that name; the `v0.1.0` tag and `v0.1.1` release remain historical and are
-  not compatible with `0.2.0` manifests or locks.
+  not compatible with current manifests or locks.
 
 ### [AssistLedger](https://github.com/forrestsweet/assistledger)
 
@@ -150,13 +163,15 @@ cd tagsignal
 python3 tagsignal.py forrestsweet/tagsignal --latest
 ```
 
-- Current release: [`v0.2.0`](https://github.com/forrestsweet/tagsignal/releases/tag/v0.2.0)
+- Current release: [`v0.2.1`](https://github.com/forrestsweet/tagsignal/releases/tag/v0.2.1)
 - License: MIT
-- Evidence: 18 Python tests, 6 Node tests, five Python CI jobs across
+- Evidence: 19 Python tests, 8 Node tests, five Python CI jobs across
   3.9-3.13, Node 20, a passing action-smoke job, a successful release-evidence
   run, and a successful GitHub Pages deploy. The browser workbench includes a
   checked public snapshot of `cli/cli` `v2.108.0` with 22 release assets, all
-  carrying SHA-256 digests, and 15 successful workflows at the resolved commit.
+  carrying SHA-256 digests, and 15 successful workflows at the resolved commit;
+  `v0.2.1` adds shared-IP rate-limit guidance and canonical, social, sitemap,
+  and social-image metadata.
 
 ### [ShipSkeptic](https://github.com/forrestsweet/shipskeptic)
 
