@@ -43,10 +43,10 @@ or inspect a public repository from the command line:
 npx --yes github:forrestsweet/policyfit Homebrew/brew
 ```
 
-Or run it read-only in a workflow with `forrestsweet/policyfit@v0.3.0`, which
+Or run it read-only in a workflow with `forrestsweet/policyfit@v0.3.1`, which
 writes escaped Markdown and JSON reports plus structured outputs.
 
-- Current release: [`v0.3.0`](https://github.com/forrestsweet/policyfit/releases/tag/v0.3.0)
+- Current release: [`v0.3.1`](https://github.com/forrestsweet/policyfit/releases/tag/v0.3.1)
 - License: MIT
 - Policy snapshot: 51 manually selected public repositories across six
   categories, 295 candidate files, and 263 quoted signals: 5 explicit
@@ -56,11 +56,14 @@ writes escaped Markdown and JSON reports plus structured outputs.
   non-representative; heuristics can miss or misread text, a missing signal is
   not permission, and the index is not legal advice or an endorsement. The
   underlying data is available as [JSON](https://forrestsweet.github.io/policyfit/data/policy-index.json).
-- Evidence: 45 Node tests, a passing Node.js 20/22/24 CI matrix, a successful
-  Action smoke job, successful tests and Pages deployments for `v0.3.0`, and
-  local and public browser checks covering the 51-entry index, search,
-  filtering, collapsed quotations, commit links, report rendering, JSON
-  download, missing-repository errors, and bounded GitHub API reads.
+- Evidence: 47 Node tests with syntax checks and a site build, a passing
+  Node.js 20/22/24 CI matrix and Action smoke job for `v0.3.1`, a fresh
+  Git-resolved `npx` run reporting `0.3.1`, and `npm pack --dry-run`
+  (17 files, 58.5 kB). A real `Homebrew/brew` browser report verified
+  16 inspected files, 6 files with signals, and 23 quoted signals; browser
+  checks also cover the 51-entry index, search, filtering, collapsed
+  quotations, commit links, JSON download, missing-repository errors, and
+  bounded GitHub API reads.
 
 ### [SkillQuarantine](https://github.com/forrestsweet/skillquarantine)
 
