@@ -64,29 +64,33 @@ approves. Later verification detects modified, missing, added, and
 mode-changed files. The Action can gate a pinned source in CI without
 installing, approving, or executing it.
 
-Inspect the bundled clean example without installing anything:
+Inspect the bundled clean example without a local checkout or global install:
 
 ```sh
-git clone https://github.com/forrestsweet/skillquarantine.git
-cd skillquarantine
-node bin/skillquarantine.mjs examine forrestsweet/skillquarantine@v0.3.0 \
-  --path examples/clean-skill
+npx --yes github:forrestsweet/skillquarantine#c38a723ffac46d4e502b76c64730eef079fb05e1 examine forrestsweet/skillquarantine@v0.3.0 --path examples/clean-skill --fail-on high
 ```
+
+The fragment after `#` pins SkillQuarantine itself to the reviewed `v0.3.0`
+release commit. The `@v0.3.0` argument identifies the skill source being
+inspected and is resolved to an immutable commit in the report. npm runs the
+reviewed release commit directly; SkillQuarantine is not published to npm.
 
 - Current release: [`v0.3.0`](https://github.com/forrestsweet/skillquarantine/releases/tag/v0.3.0)
 - License: MIT
 - Evidence: 41 Node tests, a passing Node.js 20/22/24 CI matrix covering tests,
   syntax checks, CLI smoke, and `npm pack --dry-run`, plus an Action smoke job
   that inspects both a workspace clean skill and the pinned `v0.3.0` risky
-  fixture. The repository discloses Codex (OpenAI) assistance in its README,
+  fixture and a clean-profile smoke run of the fixed-commit `npx` command.
+  The repository discloses Codex (OpenAI) assistance in its README,
   development guide, commits, tags, and releases.
 - Boundary: static analysis is evidence for review, not a safety certificate.
   SkillQuarantine does not sandbox the agent that later reads an approved skill
-  and does not support private GitHub repositories. It currently runs from a
-  checkout and is not published to npm. Version `0.2.0` was renamed from
-  SkillGate before adoption because an unrelated earlier tool and paper used
-  that name; the `v0.1.0` tag and `v0.1.1` release remain historical and are
-  not compatible with current manifests or locks.
+  and does not support private GitHub repositories. The npm registry package
+  remains unpublished; use the pinned Git commit or a reviewed checkout.
+  Version `0.2.0` was renamed from SkillGate before adoption because an
+  unrelated earlier tool and paper used that name; the `v0.1.0` tag and
+  `v0.1.1` release remain historical and are not compatible with current
+  manifests or locks.
 
 ### [AssistLedger](https://github.com/forrestsweet/assistledger)
 
@@ -191,21 +195,20 @@ cd shipskeptic
 python3 scripts/preflight.py . --min-score 100
 ```
 
-- Current release: [`v0.4.19`](https://github.com/forrestsweet/shipskeptic/releases/tag/v0.4.19)
+- Current release: [`v0.4.23`](https://github.com/forrestsweet/shipskeptic/releases/tag/v0.4.23)
 - License: MIT
-- Evidence: 172 Python tests with one Windows-only native test skipped on
-  POSIX, 91 Node tests, an eight-job Python and Node CI matrix including
-  Windows Python 3.13, a successful GitHub Pages deploy, a real Chrome
-  desktop/mobile check, fixture parity for the bundled example, and hardened
-  credential redaction, anchored-read, malformed-input, and ambiguous-shell
-  checks. Unsupported platforms fail closed with exit status 2 and emit no
-  score; Action summary and output paths are validated before scanning. The
-  `v0.4.19` release expands password-like environment and option redaction
-  across `xargs` replacement markers and shell pipelines, `npm --otp`, OpenSSL
-  password arguments, `ssh-keygen -N`, Helm registry-login secrets, and
-  `python -m twine`; makes RST comment scanning linear; rejects import-only
-  Python test files as verification evidence; and fails closed when an
-  oversized README exceeds the safe read limit.
+- Evidence: 198 Python tests with a platform-specific POSIX root-anchored
+  integration skip where applicable, 91 Node tests, an eight-job Python and
+  Node CI matrix including Windows Python 3.13, a successful GitHub Pages
+  deploy, a real Chrome desktop/mobile check, and fixture parity for the
+  bundled example.
+  Unsupported platforms fail closed with exit status 2 and emit no score;
+  Action summary and output paths are validated before scanning. The
+  `v0.4.23` release keeps password-stdin redaction connected across nested
+  process substitutions, command substitutions, and `sh -c` consumers while
+  leaving ordinary nested substitutions visible. Earlier hardening covers
+  anchored reads, malformed input, ambiguous shell parsing, and expanded
+  credential redaction.
 
 ### [PasteWarden](https://github.com/forrestsweet/pastewarden)
 
@@ -247,23 +250,34 @@ Try the [install-free synthetic demo](https://forrestsweet.github.io/dsh-agent-r
 in a browser. It uses fictional events, makes no API request, and carries an
 explicit Codex (OpenAI) assistance disclosure.
 
-Install from GitHub:
+Install the prebuilt release package after verifying its checksum:
 
 ```sh
-dsh plugin --profile web add github:forrestsweet/dsh-agent-replay
+curl -fLO https://github.com/forrestsweet/dsh-agent-replay/releases/download/v0.3.1/dsh-agent-replay-0.3.1.tgz
+curl -fLO https://github.com/forrestsweet/dsh-agent-replay/releases/download/v0.3.1/dsh-agent-replay-0.3.1.tgz.sha256
+shasum -a 256 -c dsh-agent-replay-0.3.1.tgz.sha256
+dsh plugin --profile web add ./dsh-agent-replay-0.3.1.tgz
 ```
 
-- Current release: [`v0.3.0`](https://github.com/forrestsweet/dsh-agent-replay/releases/tag/v0.3.0)
+Use `sha256sum -c` instead on Linux. The prebuilt package does not run a
+`prepare` build or require `allowBuilds`; the project README documents the
+reviewed commit-pinned source path for source installs.
+
+- Current release: [`v0.3.1`](https://github.com/forrestsweet/dsh-agent-replay/releases/tag/v0.3.1)
 - Compatibility: DeepSeek Harness `0.4.0-rc.2` and Cordis `~4.3.0`; Node.js
   `^24.22.3 || >=26.13.1`. Harness remains pre-1.0, so its client slots and
   snapshot contracts may change.
 - License: MIT
-- Evidence: `pnpm check` passed strict typecheck, build, and all privacy tests;
-  frozen-lockfile install, an npm pack dry-run with 14 files, source-tag
-  installation into a real Harness 0.4 web profile, and a headless Chrome boot
-  with the plugin style loaded and no runtime errors. The browser check did
-  not exercise replay-tab clicks with an active session. The npm registry
-  package remains unpublished; use the source tag or GitHub install.
+- Evidence: `pnpm check` passed strict typecheck, build, the synthetic demo,
+  and all 6 tests. The prebuilt tarball contains 14 files (201,327 bytes;
+  SHA-256 `97bedfbb352ce059eac04b09cb5c61d9028e9b3d3622655d4c0999f317091ab0`).
+  Two clean DeepSeek Harness `0.4.0-rc.2` / pnpm 11.25 profiles installed it
+  from the local artifact and from freshly downloaded public Release assets,
+  both with exit status 0 and no `prepare` or `allowBuilds`; the demo and
+  client bundle returned HTTP 200, and CI and Pages succeeded. The browser
+  check did not exercise replay-tab clicks with an active session. The npm
+  registry package remains unpublished; use the verified Release tarball or
+  the commit-pinned source instructions.
 - Boundary: automatic redaction is a safety net, not a guarantee; review an
   exported replay before publishing it.
 
