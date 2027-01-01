@@ -207,23 +207,23 @@ cd shipskeptic
 python3 scripts/preflight.py . --min-score 100
 ```
 
-- Current release: [`v0.4.32`](https://github.com/forrestsweet/shipskeptic/releases/tag/v0.4.32)
+- Current release: [`v0.4.33`](https://github.com/forrestsweet/shipskeptic/releases/tag/v0.4.33)
 - License: MIT
-- Evidence: 228 Python tests with one platform-conditioned skip where
+- Evidence: 233 Python tests with one platform-conditioned skip where
   applicable, 98 Node tests, an eight-job Python and
   Node CI matrix including Windows Python 3.13, a successful GitHub Pages
   deploy, real Chrome desktop and mobile checks, and fixture parity for the
   bundled example.
   Unsupported platforms fail closed with exit status 2 and emit no score;
   Action summary and output paths are validated before scanning. The
-  `v0.4.32` release expands OpenSSL `-K`, stdin pipeline, HTTPie authentication,
-  shell prompt assignment, and `local` declaration redaction; makes
-  shell-variable scanning linear on malformed input; preserves taint across
-  separate fenced shell blocks; bounds C++ raw-string parsing; tightens Python
-  test detection and malformed visual URLs; rejects `.lock` Git refs; and
-  ignores prerequisite prose around inline commands. The `v0.4.30` and
-  `v0.4.31` releases recognize manifest support routes and common
-  release-history files without echoing URLs. Earlier
+  `v0.4.33` release redacts quoted and unquoted sensitive HTTP headers and
+  Redis `-x AUTH` pipeline input, propagates credentials through common
+  command wrappers and nested parameter references, preserves root README
+  credential context across sections, bounds inline code-span analysis, and
+  ignores `.tox` and `.nox` directories. The `v0.4.30`-`v0.4.32` releases
+  recognize manifest support routes, common release-history files, OpenSSL
+  and HTTPie credential sources, and prompt or `local` assignments while
+  tightening malformed-input bounds and launch-evidence rules. Earlier
   `v0.4.24`-`v0.4.28` releases cover expanded credential redaction,
   deterministic lookup bounds, anchored reads, malformed input, ambiguous
   shell parsing, Rust literal parsing, RST inline commands, and indented
