@@ -207,20 +207,21 @@ cd shipskeptic
 python3 scripts/preflight.py . --min-score 100
 ```
 
-- Current release: [`v0.4.33`](https://github.com/forrestsweet/shipskeptic/releases/tag/v0.4.33)
+- Current release: [`v0.4.34`](https://github.com/forrestsweet/shipskeptic/releases/tag/v0.4.34)
 - License: MIT
-- Evidence: 233 Python tests with one platform-conditioned skip where
+- Evidence: 245 Python tests with one platform-conditioned skip where
   applicable, 98 Node tests, an eight-job Python and
   Node CI matrix including Windows Python 3.13, a successful GitHub Pages
   deploy, real Chrome desktop and mobile checks, and fixture parity for the
   bundled example.
   Unsupported platforms fail closed with exit status 2 and emit no score;
   Action summary and output paths are validated before scanning. The
-  `v0.4.33` release redacts quoted and unquoted sensitive HTTP headers and
-  Redis `-x AUTH` pipeline input, propagates credentials through common
-  command wrappers and nested parameter references, preserves root README
-  credential context across sections, bounds inline code-span analysis, and
-  ignores `.tox` and `.nox` directories. The `v0.4.30`-`v0.4.32` releases
+  `v0.4.34` release traces URL userinfo and query credentials to shell
+  assignments, recognizes shell read, declaration, indirect-reference, and
+  nameref flows, and tightens Redis, HTTPie, xargs, Quickstart, Ruby, and RST
+  handling. The `v0.4.33` release redacts sensitive HTTP headers and Redis
+  `-x AUTH` pipeline input and propagates credentials through common wrappers
+  and nested parameter references. The `v0.4.30`-`v0.4.32` releases
   recognize manifest support routes, common release-history files, OpenSSL
   and HTTPie credential sources, and prompt or `local` assignments while
   tightening malformed-input bounds and launch-evidence rules. Earlier
