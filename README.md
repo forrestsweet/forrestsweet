@@ -24,6 +24,7 @@ checked against published release evidence before changes are pushed.
 | [AssistLedger](https://github.com/forrestsweet/assistledger) | Record and verify explicit AI-assistance trailers in Git history | [browser scanner](https://forrestsweet.github.io/assistledger/) |
 | [TagSignal](https://github.com/forrestsweet/tagsignal) | Turn public GitHub release facts into SVG and JSON evidence | [browser workbench](https://forrestsweet.github.io/tagsignal/) |
 | [Agent Replay](https://github.com/forrestsweet/dsh-agent-replay) | Replay a Harness session and export a redacted, interactive replay | [offline Studio](https://forrestsweet.github.io/dsh-agent-replay/studio.html) |
+| [Profile Medic](https://github.com/forrestsweet/dsh-profile-medic) | Diagnose DeepSeek Harness profile bundles, dependencies, lockfiles, and patches offline | [v0.1.0 release](https://github.com/forrestsweet/dsh-profile-medic/releases/tag/v0.1.0) |
 
 ## Featured projects
 
