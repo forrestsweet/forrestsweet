@@ -20,7 +20,7 @@ checked against published release evidence before changes are pushed.
 | [Conflict Dossier](https://github.com/forrestsweet/conflict-dossier) | Turn an unresolved Git merge into a deterministic provenance and review report | [offline demo](https://forrestsweet.github.io/conflict-dossier/) |
 | [Commit Receipt](https://github.com/forrestsweet/commitreceipt) | Export a local, inspectable SVG, Markdown, and JSON receipt for a Git commit range | [browser workspace](https://forrestsweet.github.io/commitreceipt/) |
 | [MCP Dossier](https://github.com/forrestsweet/mcp-dossier) | Probe stdio and Streamable HTTP MCP servers and export offline, redacted review reports | [live demo](https://forrestsweet.github.io/mcp-dossier/) |
-| [Schema Atlas](https://github.com/forrestsweet/schema-atlas) | Visualize large MySQL and PostgreSQL schemas locally and inspect them with an AI copilot | [v0.2.0 release](https://github.com/forrestsweet/schema-atlas/releases/tag/v0.2.0) |
+| [Schema Atlas](https://github.com/forrestsweet/schema-atlas) | Visualize large MySQL and PostgreSQL schemas locally and inspect them with an AI copilot | [live demo](https://forrestsweet.github.io/schema-atlas/) · [v0.2.0 release](https://github.com/forrestsweet/schema-atlas/releases/tag/v0.2.0) |
 | [SkillQuarantine](https://github.com/forrestsweet/skillquarantine) | Quarantine, hash, and statically inspect third-party Agent Skills before installation | [v0.3.0 release](https://github.com/forrestsweet/skillquarantine/releases/tag/v0.3.0) |
 | [ShipSkeptic](https://github.com/forrestsweet/shipskeptic) | Read-only GitHub launch preflight with explicit evidence boundaries | [browser preview](https://forrestsweet.github.io/shipskeptic/) |
 | [PolicyFit](https://github.com/forrestsweet/policyfit) | Read a repository's AI contribution rules and inspect a commit-pinned policy index | [policy index](https://forrestsweet.github.io/policyfit/policy-index.html) |
@@ -139,8 +139,9 @@ configured model provider when explicitly invoked.
 
 ![Schema Atlas table and relationship canvas](https://raw.githubusercontent.com/forrestsweet/schema-atlas/a31bd0bb72af7cbcc797ec523be07a9443447f96/public/screenshots/schema-overview.jpg)
 
-Download the checksum-verified offline package or run the published MySQL-only
-npm release:
+Open the [live browser demo](https://forrestsweet.github.io/schema-atlas/) to
+import PostgreSQL DDL without installing anything, or download the
+checksum-verified offline package:
 
 ```sh
 curl -L -o schema-atlas-0.2.0.tgz https://github.com/forrestsweet/schema-atlas/releases/download/v0.2.0/schema-atlas-0.2.0.tgz
@@ -150,11 +151,14 @@ schema-atlas
 
 - Current source release: [`v0.2.0`](https://github.com/forrestsweet/schema-atlas/releases/tag/v0.2.0)
 - License: MIT
-- Evidence: 12/12 parser and package tests, lint, typecheck, production build,
-  IPv4 and IPv6 CLI smoke tests, a successful Node.js 20/22 CI matrix, and a
-  desktop browser check that imported PostgreSQL DDL and rendered two tables,
-  their fields, a foreign-key edge, and an actionable parser notice. The
-  release asset is 3,742,256 bytes with SHA-256
+- Evidence: 12/12 parser and package tests, lint, typecheck, default and
+  optional static production builds, IPv4 and IPv6 CLI smoke tests, a
+  successful Node.js 20/22 CI matrix, and a successful GitHub Pages workflow
+  at `d3b47af2fa5494cea411676dee400a5bd9fbb311`. A public-browser check at the
+  hosted URL imported PostgreSQL DDL, rendered two tables, their fields, a
+  foreign-key edge, and an actionable parser notice; the schema survived a
+  refresh and console errors and warnings were empty. The release asset is
+  3,742,256 bytes with SHA-256
   `1b3511ae22a8567045101aefed02b5bf6f80d5d48111add4c982a6df3c1dcc4b`.
 - Publication boundary: npm's latest public version remains `0.1.9`, which
   supports MySQL only. PostgreSQL and dialect selection are available in the
