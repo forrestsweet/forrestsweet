@@ -40,33 +40,33 @@ or inspect the
 ### [Schema Atlas](https://github.com/forrestsweet/schema-atlas)
 
 Open a MySQL or PostgreSQL DDL export in a local-first canvas, inspect tables,
-fields, comments, keys, and foreign-key relationships, then export a Mermaid ER
-diagram when needed. Compare two saved schemas by table, column, index, foreign
-key, and manual relationship, then copy a Markdown diff report. Parsing runs in
-a Web Worker and saved schemas remain in browser IndexedDB; the optional
-copilot uses only the context explicitly sent to the model provider the user
-configures.
+fields, comments, keys, and foreign-key relationships, then export a Mermaid
+ER diagram or a standalone SVG ER diagram when needed. Compare two saved
+schemas by table, column, index, foreign key, and manual relationship, then copy
+a Markdown diff report. Parsing runs in a Web Worker and saved schemas remain
+in browser IndexedDB; the optional copilot uses only the context explicitly
+sent to the model provider the user configures.
 
 [Try the PostgreSQL demo](https://forrestsweet.github.io/schema-atlas/?demo=postgres)
 or the [MySQL demo](https://forrestsweet.github.io/schema-atlas/?demo=mysql)
 without installing anything. Demo links do not overwrite an existing saved
 schema.
 
-- Current source release: [`v0.3.0`](https://github.com/forrestsweet/schema-atlas/releases/tag/v0.3.0)
-- Evidence: 25/25 local tests, lint, typecheck, default and static builds,
+- Current source release: [`v0.4.0`](https://github.com/forrestsweet/schema-atlas/releases/tag/v0.4.0)
+- Evidence: 30/30 local tests, lint, typecheck, default and static builds,
   IPv4, wildcard, and IPv6 CLI smoke tests, Node.js 20/22 CI, and a successful
   Pages deploy. The GitHub Actions release workflow rebuilt and smoke-tested
   the offline package, verified its published SHA-256 checksum, and published
   a public Linux amd64/arm64 container image.
   Desktop and mobile browser checks covered demo loading, non-overwrite
   behavior, schema comparison, Markdown report copy, Mermaid copy/download,
-  and a PostgreSQL dump with RLS, index, policy, and role statements reported
-  as explicit parser notices.
+  standalone SVG ER diagram download, and a PostgreSQL dump with RLS, index,
+  policy, and role statements reported as explicit parser notices.
 - Boundary: npm's latest registry version remains `0.1.9` with MySQL support.
   Schema comparison, PostgreSQL support, and dialect selection are in the
   `v0.3.0` GitHub source release, checksum-verified offline tarball, and public
-  container image. The app does not connect to a database, execute SQL, or
-  inspect production data.
+  container image; standalone SVG ER diagram export is in `v0.4.0`. The app
+  does not connect to a database, execute SQL, or inspect production data.
 
 ### [MCP Dossier](https://github.com/forrestsweet/mcp-dossier)
 
