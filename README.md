@@ -30,14 +30,15 @@ schema.
 - Evidence: 20/20 local tests, lint, typecheck, default and static builds,
   IPv4/IPv6 CLI smoke tests, Node.js 20/22 CI, and a successful Pages deploy.
   The GitHub Actions release workflow rebuilt and smoke-tested the offline
-  package, and the published tarball's SHA-256 checksum was verified.
+  package, verified its published SHA-256 checksum, and published a public
+  Linux amd64/arm64 container image.
   Desktop browser checks covered demo loading, non-overwrite behavior, Mermaid
   copy/download, and a PostgreSQL dump with RLS, index, policy, and role
   statements reported as explicit parser notices.
 - Boundary: npm's latest registry version remains `0.1.9` with MySQL support.
   PostgreSQL support and dialect selection are in the `v0.2.1` GitHub source
-  release and checksum-verified offline tarball. The app does not connect to a
-  database, execute SQL, or inspect production data.
+  release, checksum-verified offline tarball, and public container image. The
+  app does not connect to a database, execute SQL, or inspect production data.
 
 ### [MCP Dossier](https://github.com/forrestsweet/mcp-dossier)
 
