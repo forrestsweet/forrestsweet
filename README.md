@@ -15,18 +15,20 @@ demos; missing evidence is not treated as proof of absence.
 
 ### [Gitphony](https://github.com/forrestsweet/gitphony)
 
-![Gitphony browser studio showing five colorful commit-history lanes and a transport bar](https://raw.githubusercontent.com/forrestsweet/gitphony/c2f5cdbb8cac0dc7e3edf4cbe4ba04dd75992e9f/site/assets/studio.png)
+![Gitphony browser studio showing five colorful commit-history lanes and a transport bar](https://raw.githubusercontent.com/forrestsweet/gitphony/763acc3bb47e1ac7bc525852837340e3352ca986/site/assets/studio.png)
 
 Turn real Git history into deterministic, playable soundtracks. The same
 repository and seed always produce the same score, visuals, signature, and
 stereo WAV. The browser studio maps commits to five live canvas lanes and
 supports playback, scrubbing, speed changes, remixing, share links, and local
-WAV export; the Node CLI reads only local Git metadata.
+WAV export; the Node CLI reads only local Git metadata. A composite GitHub
+Action wraps the same CLI to generate WAV and JSON outputs inside a workflow.
 
 [Open the live studio](https://forrestsweet.github.io/gitphony/) or inspect the
-[`v0.1.0` release](https://github.com/forrestsweet/gitphony/releases/tag/v0.1.0).
+[`v0.2.0` release](https://github.com/forrestsweet/gitphony/releases/tag/v0.2.0).
 
 - Evidence: 10/10 unit tests, Node.js 20/22/24 CI, a real CLI WAV smoke test,
+  a hosted-runner composite Action smoke test with uploaded WAV/JSON artifact,
   successful Pages deployment, desktop and mobile browser checks, and a live
   GitHub API repository load.
 - Boundary: this is an offline-first creative tool; the browser calls GitHub's
