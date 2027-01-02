@@ -13,6 +13,26 @@ demos; missing evidence is not treated as proof of absence.
 
 ## Featured projects
 
+### [Gitphony](https://github.com/forrestsweet/gitphony)
+
+![Gitphony browser studio showing five colorful commit-history lanes and a transport bar](https://raw.githubusercontent.com/forrestsweet/gitphony/c2f5cdbb8cac0dc7e3edf4cbe4ba04dd75992e9f/site/assets/studio.png)
+
+Turn real Git history into deterministic, playable soundtracks. The same
+repository and seed always produce the same score, visuals, signature, and
+stereo WAV. The browser studio maps commits to five live canvas lanes and
+supports playback, scrubbing, speed changes, remixing, share links, and local
+WAV export; the Node CLI reads only local Git metadata.
+
+[Open the live studio](https://forrestsweet.github.io/gitphony/) or inspect the
+[`v0.1.0` release](https://github.com/forrestsweet/gitphony/releases/tag/v0.1.0).
+
+- Evidence: 10/10 unit tests, Node.js 20/22/24 CI, a real CLI WAV smoke test,
+  successful Pages deployment, desktop and mobile browser checks, and a live
+  GitHub API repository load.
+- Boundary: this is an offline-first creative tool; the browser calls GitHub's
+  unauthenticated public API only after a visitor explicitly loads an
+  `owner/repository`.
+
 ### [Schema Atlas](https://github.com/forrestsweet/schema-atlas)
 
 Open a MySQL or PostgreSQL DDL export in a local-first canvas, inspect tables,
