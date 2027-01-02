@@ -155,6 +155,7 @@ npx --yes github:forrestsweet/commitreceipt --all receipt
 
 | Project | Purpose | Entry |
 | --- | --- | --- |
+| [Hourloom](https://github.com/forrestsweet/hourloom) | Offline desktop timeline for comparing working hours across cities | [macOS arm64](https://github.com/forrestsweet/hourloom/releases/download/v0.1.1/hourloom-v0.1.1-macos-arm64.tar.gz) · [`v0.1.1`](https://github.com/forrestsweet/hourloom/releases/tag/v0.1.1) |
 | [Conflict Dossier](https://github.com/forrestsweet/conflict-dossier) | Deterministic provenance and review report for unresolved two-sided Git merges | [demo](https://forrestsweet.github.io/conflict-dossier/) · [`v0.2.0`](https://github.com/forrestsweet/conflict-dossier/releases/tag/v0.2.0) |
 | [AssistLedger](https://github.com/forrestsweet/assistledger) | Canonical ledger and verifier for explicit AI-assistance trailers in Git history | [scanner](https://forrestsweet.github.io/assistledger/) · [`v0.2.0`](https://github.com/forrestsweet/assistledger/releases/tag/v0.2.0) |
 | [PolicyFit](https://github.com/forrestsweet/policyfit) | Quoted, commit-pinned AI contribution rules and policy index | [index](https://forrestsweet.github.io/policyfit/policy-index.html) · [`v0.3.1`](https://github.com/forrestsweet/policyfit/releases/tag/v0.3.1) |
