@@ -15,7 +15,7 @@ demos; missing evidence is not treated as proof of absence.
 
 ### [Gitphony](https://github.com/forrestsweet/gitphony)
 
-![Gitphony browser studio showing five colorful commit-history lanes and a transport bar](https://raw.githubusercontent.com/forrestsweet/gitphony/763acc3bb47e1ac7bc525852837340e3352ca986/site/assets/studio.png)
+![Animated Gitphony browser studio showing five colorful commit-history lanes, transport controls, playback progress, and a speed change](https://raw.githubusercontent.com/forrestsweet/gitphony/a2522f65a1e5396bb052ed66e6326caa560cdca3/site/assets/demo.gif)
 
 Turn real Git history into deterministic, playable soundtracks. The same
 repository and seed always produce the same score, visuals, signature, and
@@ -25,9 +25,9 @@ WAV export; the Node CLI reads only local Git metadata. A composite GitHub
 Action wraps the same CLI to generate WAV and JSON outputs inside a workflow.
 
 [Open the live studio](https://forrestsweet.github.io/gitphony/),
-[listen to the demo WAV](https://github.com/forrestsweet/gitphony/releases/download/v0.2.0/gitphony-demo.wav),
+[listen to the demo WAV](https://github.com/forrestsweet/gitphony/releases/download/v0.2.1/gitphony-demo.wav),
 or inspect the
-[`v0.2.0` release](https://github.com/forrestsweet/gitphony/releases/tag/v0.2.0).
+[`v0.2.1` release](https://github.com/forrestsweet/gitphony/releases/tag/v0.2.1).
 
 - Evidence: 10/10 unit tests, Node.js 20/22/24 CI, a real CLI WAV smoke test,
   a hosted-runner composite Action smoke test with uploaded WAV/JSON artifact,
