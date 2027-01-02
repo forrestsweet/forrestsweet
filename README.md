@@ -151,14 +151,16 @@ schema-atlas
 
 - Current source release: [`v0.2.0`](https://github.com/forrestsweet/schema-atlas/releases/tag/v0.2.0)
 - License: MIT
-- Evidence: 12/12 parser and package tests, lint, typecheck, default and
+- Evidence: 14/14 parser and package tests, lint, typecheck, default and
   optional static production builds, IPv4 and IPv6 CLI smoke tests, a
-  successful Node.js 20/22 CI matrix, and a successful GitHub Pages workflow
-  at `d3b47af2fa5494cea411676dee400a5bd9fbb311`. A public-browser check at the
-  hosted URL imported PostgreSQL DDL, rendered two tables, their fields, a
-  foreign-key edge, and an actionable parser notice; the schema survived a
-  refresh and console errors and warnings were empty. The release asset is
-  3,742,256 bytes with SHA-256
+  successful Node.js 20/22 CI matrix and production CLI smoke job, and a
+  successful GitHub Pages workflow at
+  `c6c1496eaa30b9baad1b5d0474de0bffe9e0455b`. A public-browser check at the
+  hosted URL imported PostgreSQL DDL with row-level security, replica
+  identity, a policy, a role and a covering index; it rendered two tables,
+  their fields, the foreign-key edge and six explicit parser notices, kept
+  generated stored columns non-auto-increment, and logged no console errors
+  or warnings. The release asset is 3,742,256 bytes with SHA-256
   `1b3511ae22a8567045101aefed02b5bf6f80d5d48111add4c982a6df3c1dcc4b`.
 - Publication boundary: npm's latest public version remains `0.1.9`, which
   supports MySQL only. PostgreSQL and dialect selection are available in the
@@ -461,9 +463,19 @@ reviewed commit-pinned source path for source installs.
 ## Other public work
 
 - [`schema-atlas`](https://github.com/forrestsweet/schema-atlas) - Local-first
-  MySQL schema visualization and analysis.
+  MySQL and PostgreSQL schema visualization and analysis.
 - [`pi-desktop`](https://github.com/forrestsweet/pi-desktop) - A desktop client
   for the Pi coding agent.
+- Recent merged upstream fixes:
+  [ChurchCRM/CRM#15087](https://github.com/ChurchCRM/CRM/pull/15087)
+  (MariaDB 12.3 full-tier smoke),
+  [mxsm/rocketmq-rust#16881](https://github.com/mxsm/rocketmq-rust/pull/16881)
+  (broker removal count documentation),
+  [stackshy/cloudemu#2820](https://github.com/stackshy/cloudemu/pull/2820)
+  (Azure SQL database location capabilities), and Azure Table fixes
+  [#2670](https://github.com/stackshy/cloudemu/pull/2670),
+  [#2691](https://github.com/stackshy/cloudemu/pull/2691), and
+  [#2703](https://github.com/stackshy/cloudemu/pull/2703).
 
 ## Working principles
 
