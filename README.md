@@ -9,7 +9,7 @@ This profile and several releases are developed with disclosed
 **Codex (OpenAI) assistance**. Claims are tied to tests, releases, or runnable
 demos; missing evidence is not treated as proof of absence.
 
-[![Schema Atlas showing PostgreSQL tables and their foreign-key relationship](https://raw.githubusercontent.com/forrestsweet/schema-atlas/6f36c88fa6ae062efceaa5878e0aa6c16167e4b4/public/screenshots/schema-overview-og.jpg)](https://forrestsweet.github.io/schema-atlas/?demo=postgres)
+[![Schema Atlas showing PostgreSQL tables and their foreign-key relationship](https://raw.githubusercontent.com/forrestsweet/schema-atlas/e0c5631ef80d4e10e55c106baf9567d196c044bc/public/screenshots/schema-overview-og.jpg)](https://forrestsweet.github.io/schema-atlas/?demo=postgres)
 
 ## Featured projects
 
