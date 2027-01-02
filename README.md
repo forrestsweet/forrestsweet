@@ -58,6 +58,25 @@ the [`v0.1.1` release](https://github.com/forrestsweet/mcp-dossier/releases/tag/
   prove a server is harmless, execute its tools, support the older HTTP+SSE
   transport, or complete interactive OAuth flows.
 
+### [mda11y](https://github.com/forrestsweet/mda11y)
+
+Lint Markdown documentation, READMEs, runbooks, and release notes for
+source-level accessibility problems. `mda11y` flags missing image alt text,
+heading hierarchy jumps, ambiguous link labels, empty table headers, and
+selected raw-HTML issues in text, JSON, or SARIF. The same engine powers a
+GitHub Action with inline annotations and a job summary.
+
+[Try the browser playground](https://forrestsweet.github.io/mda11y/) without
+installing anything. It runs locally in the page and does not upload Markdown.
+
+- Current release: [`v0.1.1`](https://github.com/forrestsweet/mda11y/releases/tag/v0.1.1)
+- Evidence: 21/21 tests, a zero-diagnostic documentation self-check, a clean
+  production dependency audit, Node.js 20/22 CI, an Action smoke test, and a
+  successful Pages deploy.
+- Boundary: this is a deterministic source linter, not a WCAG conformance
+  claim. It does not measure rendered contrast, reading order, screen-reader
+  output, keyboard behavior, motion, or prose quality.
+
 ### [SkillQuarantine](https://github.com/forrestsweet/skillquarantine)
 
 Treat third-party Agent Skills like untrusted packages: resolve a GitHub ref
@@ -111,7 +130,7 @@ npx --yes github:forrestsweet/commitreceipt --all receipt
 | [Conflict Dossier](https://github.com/forrestsweet/conflict-dossier) | Deterministic provenance and review report for unresolved two-sided Git merges | [demo](https://forrestsweet.github.io/conflict-dossier/) · [`v0.2.0`](https://github.com/forrestsweet/conflict-dossier/releases/tag/v0.2.0) |
 | [AssistLedger](https://github.com/forrestsweet/assistledger) | Canonical ledger and verifier for explicit AI-assistance trailers in Git history | [scanner](https://forrestsweet.github.io/assistledger/) · [`v0.2.0`](https://github.com/forrestsweet/assistledger/releases/tag/v0.2.0) |
 | [PolicyFit](https://github.com/forrestsweet/policyfit) | Quoted, commit-pinned AI contribution rules and policy index | [index](https://forrestsweet.github.io/policyfit/policy-index.html) · [`v0.3.1`](https://github.com/forrestsweet/policyfit/releases/tag/v0.3.1) |
-| [ShipSkeptic](https://github.com/forrestsweet/shipskeptic) | Read-only GitHub launch preflight and portable Agent Skill | [preview](https://forrestsweet.github.io/shipskeptic/) · [`v0.4.41`](https://github.com/forrestsweet/shipskeptic/releases/tag/v0.4.41) |
+| [ShipSkeptic](https://github.com/forrestsweet/shipskeptic) | Read-only GitHub launch preflight and portable Agent Skill | [preview](https://forrestsweet.github.io/shipskeptic/) · [`v0.4.43`](https://github.com/forrestsweet/shipskeptic/releases/tag/v0.4.43) |
 | [TagSignal](https://github.com/forrestsweet/tagsignal) | SVG and JSON evidence for public GitHub release facts | [workbench](https://forrestsweet.github.io/tagsignal/) · [`v0.2.1`](https://github.com/forrestsweet/tagsignal/releases/tag/v0.2.1) |
 | [PasteWarden](https://github.com/forrestsweet/pastewarden) | Local scanner for dangerous shell pastes and credential-shaped tokens | [browser scanner](https://forrestsweet.github.io/pastewarden/) · [`v0.2.1`](https://github.com/forrestsweet/pastewarden/releases/tag/v0.2.1) |
 | [Agent Replay](https://github.com/forrestsweet/dsh-agent-replay) | Redacted, offline replays for DeepSeek Harness agent sessions | [studio](https://forrestsweet.github.io/dsh-agent-replay/studio.html) · [`v0.6.0`](https://github.com/forrestsweet/dsh-agent-replay/releases/tag/v0.6.0) |
