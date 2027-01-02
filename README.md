@@ -24,7 +24,9 @@ supports playback, scrubbing, speed changes, remixing, share links, and local
 WAV export; the Node CLI reads only local Git metadata. A composite GitHub
 Action wraps the same CLI to generate WAV and JSON outputs inside a workflow.
 
-[Open the live studio](https://forrestsweet.github.io/gitphony/) or inspect the
+[Open the live studio](https://forrestsweet.github.io/gitphony/),
+[listen to the demo WAV](https://github.com/forrestsweet/gitphony/releases/download/v0.2.0/gitphony-demo.wav),
+or inspect the
 [`v0.2.0` release](https://github.com/forrestsweet/gitphony/releases/tag/v0.2.0).
 
 - Evidence: 10/10 unit tests, Node.js 20/22/24 CI, a real CLI WAV smoke test,
